@@ -31,6 +31,7 @@
 
 // --- Sliding Window Size ---
 #define WINDOW_SIZE 10
+#define BENCHMARK_ITERATIONS 1000
 
 // --- Hardware Pins ---
 #define SERIAL_MONITOR_BAUD       115200

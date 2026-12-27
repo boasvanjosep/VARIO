@@ -21,6 +21,9 @@ bool safety_check_can_spray(bool prescription_lookup_valid) {
 #endif
         return true;
     } else if (currentMode == MODE_REALTIME) {
+        // Ground-reference prescription must be valid in MODE_REALTIME
+        if (!prescription_lookup_valid) return false;
+
         // GPS fresh <= 2000 ms
         if (now - mavData.last_gps_ms > MAVLINK_GPS_TIMEOUT_MS) return false;
 

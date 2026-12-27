@@ -300,7 +300,7 @@ function renderCharts(data) {
   chartInstances['chart-density'] = new Chart(document.getElementById('chart-density'), {
     type: 'doughnut',
     data: {
-      labels: ['NONE (0 PWM)', 'SPARSE (90 PWM)', 'MEDIUM (170 PWM)', 'DENSE (255 PWM)'],
+      labels: ['NONE (0 PWM)', 'SPARSE (65 PWM)', 'MEDIUM (85 PWM)', 'DENSE (110 PWM)'],
       datasets: [{
         data: [dc.NONE, dc.SPARSE, dc.MEDIUM, dc.DENSE],
         backgroundColor: ['rgba(56,189,248,0.75)', 'rgba(34,197,94,0.75)',

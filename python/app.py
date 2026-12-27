@@ -22,6 +22,7 @@ from flask import (Flask, request, jsonify, Response,
 from flask_cors import CORS
 import traceback
 import io
+import os
 
 import vario_processor as vp
 
@@ -124,4 +125,5 @@ if __name__ == '__main__':
     print("  VARIO Web App")
     print("  Buka browser: http://localhost:5000")
     print("=" * 60)
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    debug_mode = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
+    app.run(debug=debug_mode, host='0.0.0.0', port=5000)

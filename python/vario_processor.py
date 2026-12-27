@@ -20,6 +20,7 @@ import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 import folium
 from folium.plugins import HeatMap, Fullscreen, MousePosition
+from config import CONFIG
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -87,7 +88,7 @@ def load_and_preprocess(csv_bytes: bytes) -> pd.DataFrame:
 
     # Density labels & PWM
     density_map = {0: 'NONE', 1: 'SPARSE', 2: 'MEDIUM', 3: 'DENSE'}
-    pwm_map = {0: 0, 1: 90, 2: 170, 3: 255}
+    pwm_map = {0: CONFIG.pwm_none, 1: CONFIG.pwm_sparse, 2: CONFIG.pwm_medium, 3: CONFIG.pwm_dense}
     df['density_name'] = df['density_class'].map(density_map).fillna('UNKNOWN')
     df['pwm_duty'] = df['density_class'].map(pwm_map).fillna(0).astype(int)
 
@@ -236,15 +237,15 @@ def compute_prescription_grid_data(valid_df: pd.DataFrame,
         avg_alt = float(g['alt_cm'].mean())
 
         if dense_count >= 2 or max_vcs >= 0.75 or canopy_pct >= 25.0:
-            prescribed_class, pwm, color = 'DENSE',  255, '#ef4444'
+            prescribed_class, pwm, color = 'DENSE',  CONFIG.pwm_dense, '#ef4444'
         elif med_count >= 1 or max_vcs >= 0.50 or canopy_pct >= 12.0:
-            prescribed_class, pwm, color = 'MEDIUM', 170, '#f59e0b'
+            prescribed_class, pwm, color = 'MEDIUM', CONFIG.pwm_medium, '#f59e0b'
         elif sparse_count >= 1 or max_vcs >= 0.20 or canopy_pct > 0.0:
-            prescribed_class, pwm, color = 'SPARSE', 90,  '#22c55e'
+            prescribed_class, pwm, color = 'SPARSE', CONFIG.pwm_sparse,  '#22c55e'
         else:
-            prescribed_class, pwm, color = 'NONE',   0,   '#38bdf8'
+            prescribed_class, pwm, color = 'NONE',   CONFIG.pwm_none,   '#38bdf8'
 
-        dosage = (pwm / 255.0) * 250.0   # L/Ha relative to 250 L/Ha full rate
+        dosage = (pwm / CONFIG.pwm_dense) * 250.0   # L/Ha relative to calibrated dense rate
 
         return pd.Series({
             'total_samples':          total,
@@ -526,10 +527,10 @@ def generate_map_html_string(
       <div style="border-top:1px solid #334155;padding-top:8px;">
         <b style="color:#94a3b8;font-size:11px;text-transform:uppercase;">Legenda Visualisasi</b>
         <div style="margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;">
-          <div><span style="background:#ef4444;width:10px;height:10px;display:inline-block;border-radius:50%;"></span> <b>DENSE</b> 255 PWM</div>
-          <div><span style="background:#f59e0b;width:10px;height:10px;display:inline-block;border-radius:50%;"></span> <b>MEDIUM</b> 170 PWM</div>
-          <div><span style="background:#22c55e;width:10px;height:10px;display:inline-block;border-radius:50%;"></span> <b>SPARSE</b> 90 PWM</div>
-          <div><span style="background:#38bdf8;width:10px;height:10px;display:inline-block;border-radius:50%;"></span> <b>NONE</b> 0 PWM</div>
+          <div><span style="background:#ef4444;width:10px;height:10px;display:inline-block;border-radius:50%;"></span> <b>DENSE</b> {CONFIG.pwm_dense} PWM</div>
+          <div><span style="background:#f59e0b;width:10px;height:10px;display:inline-block;border-radius:50%;"></span> <b>MEDIUM</b> {CONFIG.pwm_medium} PWM</div>
+          <div><span style="background:#22c55e;width:10px;height:10px;display:inline-block;border-radius:50%;"></span> <b>SPARSE</b> {CONFIG.pwm_sparse} PWM</div>
+          <div><span style="background:#38bdf8;width:10px;height:10px;display:inline-block;border-radius:50%;"></span> <b>NONE</b> {CONFIG.pwm_none} PWM</div>
           <div style="grid-column: span 2;"><span style="background:#a855f7;width:10px;height:10px;display:inline-block;border-radius:50%;border:1px solid white;"></span> <b>UNGU</b>: Sensor Dropout (Prediksi)</div>
         </div>
       </div>
@@ -660,7 +661,7 @@ def process_csv(csv_bytes: bytes) -> str:
 
     # Chemical saving vs uniform full-rate spray
     total_pwm_actual = df['pwm_duty'].sum()
-    total_pwm_flat   = total_pts * 255
+    total_pwm_flat   = total_pts * CONFIG.pwm_dense
     chemical_saved   = round(
         float((total_pwm_flat - total_pwm_actual) / total_pwm_flat * 100), 1
     ) if total_pwm_flat > 0 else 0.0

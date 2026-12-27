@@ -16,7 +16,10 @@ uint32_t last_rate_print_ms = 0;
 // it, relative_alt - LiDAR range is only surface elevation, not plant height.
 static bool ground_surface_at_current_gps(float* ground_surface_rel_cm) {
     if (!mapLoaded) {
-        
+        if (currentMode == MODE_REALTIME) {
+            *ground_surface_rel_cm = 0.0f;
+            return false;
+        }
         *ground_surface_rel_cm = 0.0f;
         return true;
     }
@@ -33,6 +36,10 @@ static bool ground_surface_at_current_gps(float* ground_surface_rel_cm) {
         if (d < min_dist) { min_dist = d; best_idx = i; }
     }
     if (best_idx < 0 || min_dist > MAX_LOOKUP_DISTANCE_M) {
+        if (currentMode == MODE_REALTIME) {
+            *ground_surface_rel_cm = 0.0f;
+            return false;
+        }
         *ground_surface_rel_cm = 0.0f;
         return true;
     }

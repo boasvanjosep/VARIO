@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 import folium
 from folium.plugins import HeatMap
+from config import CONFIG
 
 
 def load_and_preprocess(csv_path):
@@ -55,7 +56,7 @@ def load_and_preprocess(csv_path):
     
     # Density label mapping & PWM
     density_map = {0: 'NONE', 1: 'SPARSE', 2: 'MEDIUM', 3: 'DENSE'}
-    pwm_map = {0: 0, 1: 90, 2: 170, 3: 255}
+    pwm_map = {0: CONFIG.pwm_none, 1: CONFIG.pwm_sparse, 2: CONFIG.pwm_medium, 3: CONFIG.pwm_dense}
     
     df['density_name'] = df['density_class'].map(density_map).fillna('UNKNOWN')
     df['pwm_duty'] = df['density_class'].map(pwm_map).fillna(0).astype(int)
@@ -135,22 +136,22 @@ def compute_prescription_grid_data(valid_df, grid_res=0.000025):
         # Prescribe PWM based on canopy presence & maximum severity in zone
         if dense_count >= 2 or max_vcs >= 0.75 or canopy_pct >= 25.0:
             prescribed_class = 'DENSE'
-            pwm = 255
+            pwm = CONFIG.pwm_dense
             color = '#ef4444'
         elif med_count >= 1 or max_vcs >= 0.50 or canopy_pct >= 12.0:
             prescribed_class = 'MEDIUM'
-            pwm = 170
+            pwm = CONFIG.pwm_medium
             color = '#f59e0b'
         elif sparse_count >= 1 or max_vcs >= 0.20 or canopy_pct > 0.0:
             prescribed_class = 'SPARSE'
-            pwm = 90
+            pwm = CONFIG.pwm_sparse
             color = '#22c55e'
         else:
             prescribed_class = 'NONE'
-            pwm = 0
+            pwm = CONFIG.pwm_none
             color = '#38bdf8'
 
-        dosage = (pwm / 255.0) * 250.0  # L/Ha relative to 250 L/Ha full rate
+        dosage = (pwm / CONFIG.pwm_dense) * 250.0  # L/Ha relative to calibrated dense rate
 
         return pd.Series({
             'total_samples': total,
@@ -392,9 +393,9 @@ def generate_geographic_heatmap(df, output_html, output_png):
         <div style="border-top: 1px solid #334155; padding-top: 8px;">
             <b style="color: #94a3b8; font-size: 11px; text-transform: uppercase;">Legenda Preskripsi Semprot</b>
             <div style="margin-top: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
-                <div><span style="background:#ef4444; width:10px; height:10px; display:inline-block; border-radius:50%;"></span> <b>DENSE</b> (255 PWM)</div>
-                <div><span style="background:#f59e0b; width:10px; height:10px; display:inline-block; border-radius:50%;"></span> <b>MEDIUM</b> (170 PWM)</div>
-                <div><span style="background:#22c55e; width:10px; height:10px; display:inline-block; border-radius:50%;"></span> <b>SPARSE</b> (90 PWM)</div>
+                <div><span style="background:#ef4444; width:10px; height:10px; display:inline-block; border-radius:50%;"></span> <b>DENSE</b> ({CONFIG.pwm_dense} PWM)</div>
+                <div><span style="background:#f59e0b; width:10px; height:10px; display:inline-block; border-radius:50%;"></span> <b>MEDIUM</b> ({CONFIG.pwm_medium} PWM)</div>
+                <div><span style="background:#22c55e; width:10px; height:10px; display:inline-block; border-radius:50%;"></span> <b>SPARSE</b> ({CONFIG.pwm_sparse} PWM)</div>
                 <div><span style="background:#38bdf8; width:10px; height:10px; display:inline-block; border-radius:50%;"></span> <b>NONE</b> (0 PWM)</div>
             </div>
         </div>
@@ -479,9 +480,9 @@ def generate_interactive_dashboard_html(df, output_html):
     max_vcs = df['vcs'].max()
     avg_vcs = df['vcs'].mean()
     
-    # Calculate spray chemical saving vs uniform full spraying (PWM 255 everywhere)
+    # Calculate spray chemical saving vs uniform full spraying (CONFIG.pwm_dense everywhere)
     total_pwm_actual = df['pwm_duty'].sum()
-    total_pwm_flat = total_pts * 255
+    total_pwm_flat = total_pts * CONFIG.pwm_dense
     chemical_saved_pct = ((total_pwm_flat - total_pwm_actual) / total_pwm_flat * 100) if total_pwm_flat > 0 else 0
     
     # Density counts
@@ -738,7 +739,7 @@ def generate_interactive_dashboard_html(df, output_html):
         <div class="card">
             <div class="title">Efisiensi Bahan Kimia</div>
             <div class="value" style="color: var(--accent-cyan);">{chemical_saved_pct:.1f}%</div>
-            <div class="subtext">Hemat vs Semprot Seragam (PWM 255)</div>
+            <div class="subtext">Hemat vs Semprot Seragam (PWM {CONFIG.pwm_dense})</div>
         </div>
     </div>
 
@@ -843,7 +844,7 @@ def generate_interactive_dashboard_html(df, output_html):
         new Chart(document.getElementById('densityPieChart'), {{
             type: 'doughnut',
             data: {{
-                labels: ['NONE (0 PWM)', 'SPARSE (90 PWM)', 'MEDIUM (170 PWM)', 'DENSE (255 PWM)'],
+                labels: ['NONE ({CONFIG.pwm_none} PWM)', 'SPARSE ({CONFIG.pwm_sparse} PWM)', 'MEDIUM ({CONFIG.pwm_medium} PWM)', 'DENSE ({CONFIG.pwm_dense} PWM)'],
                 datasets: [{{
                     data: [{count_none}, {count_sparse}, {count_med}, {count_dense}],
                     backgroundColor: ['#38bdf8', '#22c55e', '#f59e0b', '#ef4444'],

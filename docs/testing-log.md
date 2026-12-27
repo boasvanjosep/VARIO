@@ -98,3 +98,21 @@ Status: PASS (SIMULATION VERIFIED)
 | Matek 3901-L0X | Read real LiDAR & Optical Flow metrics | NOT YET VERIFIED |
 | Pump Actuation | Validate real pump PWM control via MOSFET | NOT YET VERIFIED |
 | Real Field VCS | Validate classification accuracy on real plants | NOT YET VERIFIED |
+
+---
+
+## Synchronization & Calibration Alignment Update
+
+Synced all Python analytics, web UI labels, regression tests, sample datasets, and ESP32 diagnostic tests to the active rice-crop (*padi*) / Taffware 12V 70 PSI calibration (`7 / 25 / 55 cm`, PWM `0 / 65 / 85 / 110`):
+
+- Regenerated `data/simulated/sensor_samples.csv` (1,000 rows, includes `ground_surface_rel_cm`) and `data/prescription/prescription_map.csv` (100 points, `DENSE: 28, NONE: 25, SPARSE: 25, MEDIUM: 22`, MAVLink `lat`/`lon × 1e7`).
+- Verified `lookup_simulator.py`: `NONE -> PWM=0`, `SPARSE -> PWM=65`, `MEDIUM -> PWM=85`, `DENSE -> PWM=110` (`distance=0.000m`).
+- Updated `VARIO_ESP32.ino` and `safety.cpp` so `MODE_REALTIME` fails closed when the ground-reference prescription map is missing or outside `MAX_LOOKUP_DISTANCE_M`.
+- Updated `diagnostics/benchmark.cpp` include paths (`../src/algorithm/...`), 3-arg `classifyVCS()` API, and unit tests.
+- Re-ran automated regression suite:
+
+```text
+python -m pytest -v
+24 passed in 0.42s
+```
+

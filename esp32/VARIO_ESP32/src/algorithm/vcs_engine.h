@@ -27,7 +27,7 @@ enum DensityClass {
 struct VCSResult {
     float        vcs;          // Normalized score in [0.0, 1.0]
     DensityClass density;      // Classified density
-    uint8_t      dutyPwm;      // PWM duty cycle output (0, 90, 170, 255)
+    uint8_t      dutyPwm;      // PWM duty cycle output (0, 65, 85, 110)
 };
 
 // --- Functions ---------------------------------------------------------------
