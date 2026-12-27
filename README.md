@@ -12,7 +12,7 @@
 [![Flask](https://img.shields.io/badge/Backend-Flask_3-111827?style=flat-square&logo=flask&logoColor=white)](python/app.py)
 [![pytest](https://img.shields.io/badge/Tests-24_passed-22C55E?style=flat-square&logo=pytest&logoColor=white)](python/tests)
 
-[System Architecture](#architecture) · [Tech Stack](#tech-stack) · [ESP32 Firmware](#esp32-firmware) · [Web & Data Pipeline](#web--data-pipeline) · [Quick Start](#quick-start) · [Validation Status](#validation-status)
+[System Architecture](#architecture) · [Tech Stack](#tech-stack) · [Design Tokens](DESIGN.md) · [ESP32 Firmware](#esp32-firmware) · [Web & Data Pipeline](#web--data-pipeline) · [Quick Start](#quick-start) · [Validation Status](#validation-status)
 
 </div>
 
@@ -26,11 +26,11 @@ For safety and modularity, the system strictly separates **flight control** from
 
 ## Architecture
 
-![VARIO End-to-End System Architecture](docs/images/vario_system_architecture.svg)
+![VARIO End-to-End System Architecture](docs/images/vario-system-architecture.png)
 
 ## Tech Stack
 
-![VARIO Tech Stack & Layered Architecture](docs/images/vario_tech_stack.svg)
+![VARIO Tech Stack & Layered Architecture](docs/images/vario-tech-stack.png)
 
 | Layer | Technologies |
 | :--- | :--- |
@@ -116,6 +116,7 @@ Drag-and-drop CSV log viewer backed by an in-memory processing engine ([`python/
 ```text
 VARIO/
 ├── .gitignore
+├── DESIGN.md                              # Design tokens, WCAG AA contrast audit & rules
 ├── README.md                              # Project overview & technical reference
 ├── STRUKTUR_DIREKTORI.md                  # Detailed module-by-module guide (Bahasa Indonesia)
 ├── jalankan_animasi.bat                   # Local HTTP launcher for algorithm animation
@@ -129,8 +130,10 @@ VARIO/
 │   ├── testing-log.md                     # Test & verification history
 │   ├── vario_algorithm_animation.html     # Interactive HTML5 algorithm animation
 │   └── images/
-│       ├── vario_system_architecture.svg  # End-to-end decoupled architecture diagram
-│       └── vario_tech_stack.svg           # 4-layer tech stack infographic
+│       ├── vario-system-architecture.png  # 2× retina rendered architecture diagram
+│       ├── vario-tech-stack.png           # 2× retina rendered tech stack diagram
+│       ├── vario_system_architecture.svg  # Editable SVG source
+│       └── vario_tech_stack.svg           # Editable SVG source
 ├── esp32/VARIO_ESP32/
 │   ├── VARIO_ESP32.ino                    # Main 4-mode firmware entry point
 │   ├── vario_config.h                     # Single source of truth (calibration, pins, benchmark)
