@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VARIO — Animasi Pipeline Algoritma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-base: #0a0e1a;
+    --bg-card: rgba(15, 23, 42, 0.85);
+    --bg-glass: rgba(15, 23, 42, 0.65);
+    --border: rgba(56, 189, 248, 0.15);
+    --border-active: rgba(56, 189, 248, 0.5);
+    --cyan: #38bdf8;
+    --indigo: #818cf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg-base);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridPan 30s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gridPan {
+    to { background-position: 50px 50px; }
+  }
+
+  .header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 20px 20px 10px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #f1f5f9 0%, var(--cyan) 60%, var(--indigo) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+  }
+  .header .subtitle {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  .main-layout {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 16px;
+    padding: 12px 20px 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+    min-height: calc(100vh - 90px);
+  }
+
+  .canvas-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(12px);
+  }
+  .canvas-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .canvas-toolbar label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .canvas-toolbar select, .canvas-toolbar input[type=range] {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    outline: none;
+  }
+  .canvas-toolbar select:focus, .canvas-toolbar input:focus {
+    border-color: var(--border-active);
+  }
+  .canvas-toolbar .speed-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--cyan);
+    min-width: 30px;
+  }
+  .btn-ctrl {
+    background: linear-gradient(135deg, var(--cyan), #0ea5e9);
+    border: none;
+    color: #0f172a;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-ctrl:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(56,189,248,0.3); }
+  .btn-ctrl.pause { background: linear-gradient(135deg, var(--amber), #d97706); }
+  .btn-ctrl.reset { background: linear-gradient(135deg, var(--red), #dc2626); color: #fff; }
+
+  #mainCanvas {
+    flex: 1;
+    width: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    max-height: calc(100vh - 90px);
+    padding-right: 4px;
+  }
+  .side-panel::-webkit-scrollbar { width: 4px; }
+  .side-panel::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.2); border-radius: 4px; }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s;
+  }
+  .card.active { border-color: var(--border-active); }
+  .card-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--cyan);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-title .icon { font-size: 14px; }
+
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 12px;
+  }
+  .metric-label { color: var(--text-muted); font-weight: 400; }
+  .metric-value {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 13px;
+    transition: color 0.3s;
+  }
+
+  .formula-box {
+    background: rgba(6, 13, 26, 0.7);
+    border: 1px solid rgba(56,189,248,0.1);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    overflow-x: auto;
+  }
+  .formula-box .hl-cyan { color: var(--cyan); font-weight: 600; }
+  .formula-box .hl-green { color: var(--green); font-weight: 600; }
+  .formula-box .hl-amber { color: var(--amber); font-weight: 600; }
+  .formula-box .hl-red { color: var(--red); font-weight: 600; }
+  .formula-box .hl-purple { color: var(--purple); font-weight: 600; }
+
+  .vcs-gauge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0;
+  }
+  .vcs-gauge-bar {
+    flex: 1;
+    height: 22px;
+    background: rgba(30,41,59,0.6);
+    border-radius: 11px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+  }
+  .vcs-gauge-fill {
+    height: 100%;
+    border-radius: 11px;
+    transition: width 0.3s ease, background 0.3s ease;
+    position: relative;
+  }
+  .vcs-gauge-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 40%, rgba(255,255,255,0.15));
+    border-radius: inherit;
+  }
+  .vcs-gauge-ticks {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+  }
+  .vcs-gauge-ticks span {
+    flex: 1;
+    border-right: 1px dashed rgba(255,255,255,0.15);
+    position: relative;
+  }
+  .vcs-gauge-ticks span::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: -16px;
+    right: -8px;
+    font-size: 8px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+  }
+  .vcs-score-big {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 800;
+    min-width: 70px;
+    text-align: center;
+    transition: color 0.3s;
+  }
+
+  .density-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .density-NONE   { background: rgba(56,189,248,0.15); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3); }
+  .density-SPARSE { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+  .density-MEDIUM { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .density-DENSE  { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+
+  .pwm-bar-wrap {
+    margin: 8px 0 4px;
+    height: 14px;
+    background: rgba(30,41,59,0.5);
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .pwm-bar-fill {
+    height: 100%;
+    border-radius: 7px;
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+
+  .window-cells {
+    display: flex;
+    gap: 3px;
+    margin: 8px 0;
+  }
+  .window-cell {
+    flex: 1;
+    height: 28px;
+    border-radius: 4px;
+    background: rgba(30,41,59,0.4);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--text-dim);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .window-cell.filled {
+    background: rgba(56,189,248,0.12);
+    border-color: rgba(56,189,248,0.35);
+    color: var(--cyan);
+  }
+  .window-cell.active {
+    background: rgba(56,189,248,0.25);
+    border-color: var(--cyan);
+    color: #fff;
+    box-shadow: 0 0 8px rgba(56,189,248,0.3);
+  }
+
+  .pipeline-steps {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 12px;
+  }
+  .pipe-step {
+    flex: 1;
+    text-align: center;
+    padding: 6px 4px;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+    background: rgba(30,41,59,0.4);
+    color: var(--text-dim);
+    border: 1px solid transparent;
+    transition: all 0.3s;
+  }
+  .pipe-step.active {
+    background: rgba(56,189,248,0.12);
+    color: var(--cyan);
+    border-color: rgba(56,189,248,0.3);
+  }
+  .pipe-step.done {
+    background: rgba(34,197,94,0.1);
+    color: var(--green);
+    border-color: rgba(34,197,94,0.2);
+  }
+
+  .delay-bar-outer {
+    height: 10px;
+    background: rgba(30,41,59,0.4);
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 6px 0;
+    border: 1px solid var(--border);
+  }
+  .delay-bar-fill {
+    height: 100%;
+    background: var(--purple);
+    border-radius: 5px;
+    transition: width 0.15s linear;
+  }
+
+  @media (max-width: 1100px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .side-panel { max-height: none; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 4px rgba(56,189,248,0.1); }
+    50% { box-shadow: 0 0 16px rgba(56,189,248,0.3); }
+  }
+  .card.active { animation: pulse-glow 2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🚁 VARIO — Animasi Pipeline Algoritma</h1>
+  <div class="subtitle">Variable-Rate Precision Spray Drone — Visualisasi Perhitungan Real-Time</div>
+</div>
+
+<div class="main-layout">
+  <div class="canvas-wrap">
+    <div class="canvas-toolbar">
+      <label>Profil Terrain:</label>
+      <select id="terrainSelect">
+        <option value="mixed" selected>Campuran (NONE→SPARSE→MEDIUM→DENSE)</option>
+        <option value="dense_patch">Patch Tanaman Rapat</option>
+        <option value="sparse_field">Lahan Jarang</option>
+        <option value="gradient">Gradien Halus</option>
+      </select>
+      <label>Kecepatan:</label>
+      <input type="range" id="speedSlider" min="0.2" max="3" step="0.1" value="1">
+      <span class="speed-val" id="speedVal">1.0×</span>
+      <button class="btn-ctrl pause" id="btnPause" onclick="togglePause()">⏸ Pause</button>
+      <button class="btn-ctrl reset" id="btnReset" onclick="resetSim()">↺ Reset</button>
+    </div>
+    <canvas id="mainCanvas"></canvas>
+  </div>
+
+  <div class="side-panel">
+    <div class="card" id="cardPipeline">
+      <div class="card-title"><span class="icon">⚡</span> Pipeline Algoritma</div>
+      <div class="pipeline-steps">
+        <div class="pipe-step" id="psSensor">Sensor</div>
+        <div class="pipe-step" id="psWindow">Window</div>
+        <div class="pipe-step" id="psFeature">Fitur</div>
+        <div class="pipe-step" id="psVCS">VCS</div>
+        <div class="pipe-step" id="psClass">Klasif.</div>
+        <div class="pipe-step" id="psPWM">PWM</div>
+        <div class="pipe-step" id="psSpray">Spray</div>
+      </div>
+    </div>
+
+    <div class="card" id="cardSensor">
+      <div class="card-title"><span class="icon">📡</span> Pembacaan Sensor MAVLink</div>
+      <div class="metric-row"><span class="metric-label">Altitude Relatif (AGL)</span><span class="metric-value" id="mAlt">—</span></div>
+      <div class="metric-row"><span class="metric-label">Jarak LiDAR (VL53L0X)</span><span class="metric-value" id="mDist">—</span></div>
+      <div class="metric-row"><span class="metric-label">Groundspeed</span><span class="metric-value" id="mSpeed">—</span></div>
+      <div class="formula-box">
+        <span class="hl-green">canopy_h</span> = alt_cm − dist_cm<br>
+        <span class="hl-green">canopy_h</span> = <span id="fAlt">—</span> − <span id="fDist">—</span> = <span class="hl-cyan" id="fCanopy">—</span> cm
+      </div>
+      <div class="metric-row"><span class="metric-label">Tinggi Kanopi (est.)</span><span class="metric-value" id="mCanopy" style="color:var(--green)">—</span></div>
+      <div class="metric-row"><span class="metric-label">🛬 Jarak LiDAR saat Land</span><span class="metric-value" style="color:var(--purple)">≈ 19 cm</span></div>
+    </div>
+
+    <div class="card" id="cardWindow">
+      <div class="card-title"><span class="icon">📊</span> Sliding Window (N=10)</div>
+      <div class="window-cells" id="windowCells"></div>
+      <div class="metric-row"><span class="metric-label">Sampel Terisi</span><span class="metric-value" id="mWinCount">0 / 10</span></div>
+    </div>
+
+    <div class="card" id="cardFeature">
+      <div class="card-title"><span class="icon">🔬</span> Ekstraksi Fitur</div>
+      <div class="metric-row"><span class="metric-label">σ_d (Std Dev Jarak)</span><span class="metric-value" id="mStdD">—</span></div>
+      <div class="metric-row"><span class="metric-label">Gradient Variance</span><span class="metric-value" id="mGradVar">—</span></div>
+      <div class="metric-row"><span class="metric-label">Mean Canopy Height</span><span class="metric-value" id="mCanopyMean">—</span></div>
+      <div class="formula-box">
+        σ_d = √( Σ(d<sub>i</sub> − μ<sub>d</sub>)² / N )<br>
+        grad_var = var( diff(d) )<br>
+        <span class="hl-cyan">σ_d</span> = <span id="fStdD">—</span> cm &nbsp;|&nbsp;
+        <span class="hl-amber">grad_var</span> = <span id="fGradVar">—</span> cm²
+      </div>
+    </div>
+
+    <div class="card" id="cardVCS">
+      <div class="card-title"><span class="icon">🎯</span> Perhitungan VCS</div>
+      <div class="formula-box">
+        std_n = clamp(σ_d / <span class="hl-cyan">10.0</span>, 0, 1) = <span class="hl-cyan" id="fStdN">—</span><br>
+        grad_n = clamp(grad_var / <span class="hl-amber">20.0</span>, 0, 1) = <span class="hl-amber" id="fGradN">—</span><br><br>
+        <b>VCS</b> = <span class="hl-cyan">0.60</span> × std_n + <span class="hl-amber">0.40</span> × grad_n<br>
+        <b>VCS</b> = 0.60 × <span id="fStdN2">—</span> + 0.40 × <span id="fGradN2">—</span> = <span class="hl-red" id="fVCS">—</span>
+      </div>
+      <div class="vcs-gauge-wrap">
+        <div class="vcs-gauge-bar">
+          <div class="vcs-gauge-fill" id="vcsGaugeFill" style="width:0%"></div>
+          <div class="vcs-gauge-ticks">
+            <span data-label="0.25"></span>
+            <span data-label="0.50"></span>
+            <span data-label="0.75"></span>
+            <span data-label="1.0"></span>
+          </div>
+        </div>
+        <div class="vcs-score-big" id="vcsBig">0.00</div>
+      </div>
+    </div>
+
+    <div class="card" id="cardClass">
+      <div class="card-title"><span class="icon">🏷️</span> Klasifikasi & Output PWM</div>
+      <div class="formula-box" style="margin-top:0;margin-bottom:8px;">
+        canopy_h < <span class="hl-cyan">5 cm</span> → NONE<br>
+        VCS < <span class="hl-cyan">0.25</span> → NONE (PWM 0)<br>
+        VCS < <span class="hl-green">0.50</span> → SPARSE (PWM 90)<br>
+        VCS < <span class="hl-amber">0.75</span> → MEDIUM (PWM 170)<br>
+        VCS ≥ <span class="hl-red">0.75</span> → DENSE (PWM 255)
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="metric-label">Kelas:</span>
+        <span class="density-badge density-NONE" id="densityBadge">NONE</span>
+      </div>
+      <div class="metric-row"><span class="metric-label">Duty PWM</span><span class="metric-value" id="mPWM">0 / 255</span></div>
+      <div class="pwm-bar-wrap"><div class="pwm-bar-fill" id="pwmBarFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="card" id="cardSpray">
+      <div class="card-title"><span class="icon">💧</span> Kompensasi Delay Semprot</div>
+      <div class="formula-box" style="margin-top:0;">
+        t_delay = (d_sensor→nozzle / v_ground) × 1000<br>
+        t_delay = (<span class="hl-purple">0.30 m</span> / <span id="fGndSpd">—</span>) × 1000 = <span class="hl-purple" id="fDelay">—</span> ms<br>
+        clamp(<span class="hl-purple">20 ms</span>, t, <span class="hl-purple">1000 ms</span>)
+      </div>
+      <div class="metric-row"><span class="metric-label">Delay Aktual</span><span class="metric-value" id="mDelay" style="color:var(--purple)">—</span></div>
+      <div class="delay-bar-outer"><div class="delay-bar-fill" id="delayBarFill" style="width:0%"></div></div>
+      <div class="metric-row"><span class="metric-label">Status Spray</span><span class="metric-value" id="mSprayStatus">IDLE</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('mainCanvas');
+const ctx = canvas.getContext('2d');
+
+let paused = false;
+let simTime = 0;
+let droneX = 0;
+let speed = 1.0;
+let terrainProfile = 'mixed';
+
+const WINDOW_SIZE = 10;
+let windowBuffer = [];
+let windowCanopyBuffer = [];
+let lastFeatures = null;
+let lastVCS = 0;
+let lastDensity = 'NONE';
+let lastPWM = 0;
+let lastDelay = 0;
+let pipelineStage = 0;
+let stageTimer = 0;
+
+let sprayParticles = [];
+let lidarPulsePhase = 0;
+let sampleCounter = 0;
+
+const VCS_W_STD = 0.60;
+const VCS_W_GRAD = 0.40;
+const VCS_STD_MAX_CM = 10.0;
+const VCS_GRAD_VAR_MAX_CM2 = 20.0;
+const VCS_NONE_HEIGHT_CM = 5.0;
+const VCS_NONE_THRESHOLD = 0.25;
+const VCS_SPARSE_THRESHOLD = 0.50;
+const VCS_MEDIUM_THRESHOLD = 0.75;
+const SENSOR_NOZZLE_DIST_M = 0.30;
+const DRONE_ALT_CM = 200;
+const GROUNDSPEED = 2.5;
+
+const TERRAIN_LEN = 3000;
+let terrainHeights = [];
+let groundLevel = [];
+
+function generateTerrain() {
+  terrainHeights = new Array(TERRAIN_LEN).fill(0);
+  groundLevel = new Array(TERRAIN_LEN).fill(0);
+
+  for (let x = 0; x < TERRAIN_LEN; x++) {
+    groundLevel[x] = Math.sin(x * 0.003) * 8 + Math.sin(x * 0.007) * 4;
+  }
+
+  const prof = terrainProfile;
+  if (prof === 'mixed') {
+    for (let x = 0; x < TERRAIN_LEN; x++) {
+      const zone = Math.floor((x / TERRAIN_LEN) * 4);
+      let base = [0, 20, 55, 100][zone] || 100;
+      let noise = [0.5, 3, 6, 10][zone] || 10;
+      const zonePos = (x / TERRAIN_LEN) * 4 - zone;
+      const nextZone = Math.min(3, zone + 1);
+      let nextBase = [0, 20, 55, 100][nextZone];
+      let nextNoise = [0.5, 3, 6, 10][nextZone];
+      const blend = smoothstep(0.8, 1.0, zonePos);
+      base = lerp(base, nextBase, blend);
+      noise = lerp(noise, nextNoise, blend);
+      terrainHeights[x] = Math.max(0, base + (Math.random() - 0.5) * noise * 2 + Math.sin(x * 0.05) * noise * 0.5);
+    }
+  } else if (prof === 'dense_patch') {
+    for (let x = 0; x < TERRAIN_LEN; x++) {
+      const center = TERRAIN_LEN * 0.5;
+      const dist = Math.abs(x - center) / (TERRAIN_LEN * 0.2);
+      const env = Math.max(0, 1 - dist * dist);
+      terrainHeights[x] = Math.max(0, env * 120 + (Math.random() - 0.5) * 8 * env);
+    }
+  } else if (prof === 'sparse_field') {
+    for (let x = 0; x < TERRAIN_LEN; x++) {
+      const hasPlant = Math.sin(x * 0.02) > 0.6 || Math.sin(x * 0.053 + 1.2) > 0.7;
+      terrainHeights[x] = hasPlant ? 15 + Math.random() * 10 : Math.random() * 1.5;
+    }
+  } else if (prof === 'gradient') {
+    for (let x = 0; x < TERRAIN_LEN; x++) {
+      const t = x / TERRAIN_LEN;
+      terrainHeights[x] = Math.max(0, t * 130 + Math.sin(x * 0.03) * 5 * t + (Math.random() - 0.5) * 3 * t);
+    }
+  }
+}
+
+function smoothstep(edge0, edge1, x) {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function popMean(arr) {
+  if (arr.length === 0) return 0;
+  return arr.reduce((s, v) => s + v, 0) / arr.length;
+}
+
+function popVar(arr) {
+  if (arr.length === 0) return 0;
+  const mu = popMean(arr);
+  return arr.reduce((s, v) => s + (v - mu) ** 2, 0) / arr.length;
+}
+
+function popStd(arr) { return Math.sqrt(popVar(arr)); }
+
+function gradientVariance(arr) {
+  if (arr.length < 2) return 0;
+  const diffs = [];
+  for (let i = 0; i < arr.length - 1; i++) diffs.push(arr[i + 1] - arr[i]);
+  return popVar(diffs);
+}
+
+function vcsNorm(value, maximum) {
+  if (isNaN(value) || maximum <= 0) return 0;
+  if (value <= 0) return 0;
+  if (value >= maximum) return 1;
+  return value / maximum;
+}
+
+function calculateVCS(stdD, gradVar) {
+  const stdN = vcsNorm(stdD, VCS_STD_MAX_CM);
+  const gradN = vcsNorm(gradVar, VCS_GRAD_VAR_MAX_CM2);
+  let vcs = VCS_W_STD * stdN + VCS_W_GRAD * gradN;
+  return Math.max(0, Math.min(1, vcs));
+}
+
+function classifyVCS(vcs, canopyMeanCm) {
+  if (canopyMeanCm < VCS_NONE_HEIGHT_CM) return { density: 'NONE', pwm: 0 };
+  if (vcs < VCS_NONE_THRESHOLD) return { density: 'NONE', pwm: 0 };
+  if (vcs < VCS_SPARSE_THRESHOLD) return { density: 'SPARSE', pwm: 90 };
+  if (vcs < VCS_MEDIUM_THRESHOLD) return { density: 'MEDIUM', pwm: 170 };
+  return { density: 'DENSE', pwm: 255 };
+}
+
+function calcSprayDelay(groundspeed) {
+  if (groundspeed < 0.3) return -1;
+  let d = (SENSOR_NOZZLE_DIST_M / groundspeed) * 1000;
+  return Math.max(20, Math.min(1000, d));
+}
+
+function densityColor(d) {
+  if (d === 'DENSE') return '#ef4444';
+  if (d === 'MEDIUM') return '#f59e0b';
+  if (d === 'SPARSE') return '#22c55e';
+  return '#38bdf8';
+}
+
+function resizeCanvas() {
+  const wrap = canvas.parentElement;
+  canvas.width = wrap.clientWidth;
+  canvas.height = wrap.clientHeight - 44;
+}
+window.addEventListener('resize', resizeCanvas);
+
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function drawSky(w, h) {
+  const grad = ctx.createLinearGradient(0, 0, 0, h * 0.6);
+  grad.addColorStop(0, '#0c1425');
+  grad.addColorStop(0.5, '#132040');
+  grad.addColorStop(1, '#1a2d55');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  const rng = mulberry32(42);
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  for (let i = 0; i < 60; i++) {
+    const sx = rng() * w;
+    const sy = rng() * h * 0.35;
+    const sr = 0.5 + rng() * 1.2;
+    const alpha = 0.2 + Math.sin(simTime * 0.5 + i) * 0.15;
+    ctx.globalAlpha = alpha;
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawGround(w, h, scrollX) {
+  const groundY = h * 0.78;
+  const groundH = h - groundY;
+
+  const soilGrad = ctx.createLinearGradient(0, groundY, 0, h);
+  soilGrad.addColorStop(0, '#3d2817');
+  soilGrad.addColorStop(0.3, '#2a1c10');
+  soilGrad.addColorStop(1, '#1a1008');
+  ctx.fillStyle = soilGrad;
+  ctx.fillRect(0, groundY, w, groundH);
+
+  ctx.strokeStyle = '#5a3a22';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let px = 0; px <= w; px += 2) {
+    const tx = Math.floor(scrollX + px) % TERRAIN_LEN;
+    const tidx = ((tx % TERRAIN_LEN) + TERRAIN_LEN) % TERRAIN_LEN;
+    const gOff = groundLevel[tidx] || 0;
+    const y = groundY + gOff * 0.15;
+    px === 0 ? ctx.moveTo(px, y) : ctx.lineTo(px, y);
+  }
+  ctx.stroke();
+
+  return groundY;
+}
+
+function drawCanopy(w, h, groundY, scrollX) {
+  for (let px = 0; px < w; px += 3) {
+    const tx = Math.floor(scrollX + px);
+    const tidx = ((tx % TERRAIN_LEN) + TERRAIN_LEN) % TERRAIN_LEN;
+    const ch = terrainHeights[tidx];
+    if (ch < 2) continue;
+
+    const gOff = (groundLevel[tidx] || 0) * 0.15;
+    const baseY = groundY + gOff;
+    const plantH = ch * (h * 0.0025);
+
+    let r, g, b;
+    if (ch < 20) { r = 100; g = 180; b = 80; }
+    else if (ch < 55) { r = 50; g = 160; b = 50; }
+    else { r = 30; g = 130; b = 30; }
+
+    ctx.fillStyle = `rgba(${r - 20},${g - 30},${b - 20},0.6)`;
+    ctx.fillRect(px, baseY - plantH, 2, plantH);
+
+    const sway = Math.sin(simTime * 1.5 + px * 0.1) * 2;
+    ctx.fillStyle = `rgba(${r},${g},${b},0.7)`;
+    ctx.beginPath();
+    ctx.ellipse(px + sway, baseY - plantH, 4 + ch * 0.04, plantH * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function drawDrone(cx, cy) {
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + 60, 30, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#334155';
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 1.5;
+  roundRect(cx - 18, cy - 6, 36, 14, 4);
+  ctx.fill(); ctx.stroke();
+
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 2.5;
+  const armLen = 28;
+  const angles = [-0.5, 0.5, Math.PI - 0.5, Math.PI + 0.5];
+  for (const a of angles) {
+    const ex = cx + Math.cos(a) * armLen;
+    const ey = cy + Math.sin(a) * armLen * 0.4;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+
+    const propAngle = simTime * 25 + a * 3;
+    ctx.strokeStyle = 'rgba(56,189,248,0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(ex - Math.cos(propAngle) * 10, ey - Math.sin(propAngle) * 3);
+    ctx.lineTo(ex + Math.cos(propAngle) * 10, ey + Math.sin(propAngle) * 3);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(56,189,248,0.06)';
+    ctx.beginPath(); ctx.ellipse(ex, ey, 11, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#475569';
+  }
+
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(cx - 12, cy + 8); ctx.lineTo(cx - 16, cy + 18); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx + 12, cy + 8); ctx.lineTo(cx + 16, cy + 18); ctx.stroke();
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx - 20, cy + 18); ctx.lineTo(cx - 12, cy + 18); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx + 12, cy + 18); ctx.lineTo(cx + 20, cy + 18); ctx.stroke();
+
+  const ledBlink = Math.sin(simTime * 4) > 0;
+  ctx.fillStyle = ledBlink ? '#ef4444' : '#450a0a';
+  ctx.beginPath(); ctx.arc(cx, cy - 6, 2.5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#818cf8';
+  ctx.fillRect(cx - 3, cy + 8, 6, 4);
+
+  ctx.fillStyle = '#a855f7';
+  ctx.fillRect(cx + 22, cy + 10, 4, 8);
+  ctx.fillStyle = '#7c3aed';
+  ctx.beginPath();
+  ctx.moveTo(cx + 21, cy + 18); ctx.lineTo(cx + 27, cy + 18); ctx.lineTo(cx + 24, cy + 22); ctx.closePath();
+  ctx.fill();
+}
+
+function drawLidarBeam(cx, cy, targetY) {
+  lidarPulsePhase += 0.08 * speed;
+  const pulsePos = (lidarPulsePhase % 1);
+
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = 'rgba(129,140,248,0.4)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx, cy + 12); ctx.lineTo(cx, targetY); ctx.stroke();
+  ctx.restore();
+
+  const pulseY = cy + 12 + (targetY - cy - 12) * pulsePos;
+  ctx.fillStyle = `rgba(129,140,248,${0.8 - pulsePos * 0.6})`;
+  ctx.beginPath(); ctx.arc(cx, pulseY, 3, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = 'rgba(129,140,248,0.3)';
+  ctx.beginPath(); ctx.arc(cx, targetY, 5 + Math.sin(simTime * 6) * 2, 0, Math.PI * 2); ctx.fill();
+
+  const tx = Math.floor(droneX) % TERRAIN_LEN;
+  const tidx = ((tx % TERRAIN_LEN) + TERRAIN_LEN) % TERRAIN_LEN;
+  const distCm = DRONE_ALT_CM - Math.round(terrainHeights[tidx]);
+  ctx.fillStyle = 'rgba(129,140,248,0.8)';
+  ctx.font = '10px "JetBrains Mono"';
+  ctx.textAlign = 'left';
+  ctx.fillText(`${distCm} cm`, cx + 8, (cy + 12 + targetY) / 2);
+
+  ctx.fillStyle = 'rgba(168,85,247,0.6)';
+  ctx.fillText(`Alt: ${DRONE_ALT_CM} cm`, cx - 60, cy - 14);
+}
+
+function drawSprayParticles(cx, cy) {
+  for (let i = sprayParticles.length - 1; i >= 0; i--) {
+    const p = sprayParticles[i];
+    p.y += p.vy * speed;
+    p.x += p.vx * speed;
+    p.life -= 0.02 * speed;
+    p.vy += 0.15 * speed;
+
+    if (p.life <= 0) { sprayParticles.splice(i, 1); continue; }
+
+    const alpha = Math.min(1, p.life * 2);
+    ctx.fillStyle = `rgba(168,85,247,${alpha * 0.6})`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + (1 - p.life) * 0.5), 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function emitSpray(x, y, intensity) {
+  const count = Math.floor(intensity / 50) + 1;
+  for (let i = 0; i < count; i++) {
+    sprayParticles.push({
+      x: x + (Math.random() - 0.5) * 6,
+      y: y,
+      vx: (Math.random() - 0.5) * 1.5,
+      vy: 1 + Math.random() * 2,
+      r: 1 + Math.random() * 2,
+      life: 0.5 + Math.random() * 0.5
+    });
+  }
+}
+
+function drawCanvasOverlays(w, h) {
+  if (terrainProfile === 'mixed') {
+    const zones = ['NONE', 'SPARSE', 'MEDIUM', 'DENSE'];
+    const colors = ['#38bdf8', '#22c55e', '#f59e0b', '#ef4444'];
+    for (let i = 0; i < 4; i++) {
+      const zx = (i / 4) * w + w / 8;
+      ctx.fillStyle = colors[i];
+      ctx.globalAlpha = 0.5;
+      ctx.font = 'bold 11px "Inter"';
+      ctx.textAlign = 'center';
+      ctx.fillText(zones[i], zx, h - 8);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  const dcx = w * 0.35;
+  const dcy = h * 0.25;
+  ctx.save();
+  ctx.setLineDash([3, 3]);
+  ctx.strokeStyle = 'rgba(168,85,247,0.3)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(dcx, dcy + 22);
+  ctx.lineTo(dcx + 25, dcy + 22);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  ctx.setLineDash([6, 6]);
+  ctx.strokeStyle = 'rgba(168,85,247,0.12)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, dcy);
+  ctx.lineTo(w, dcy);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function updateDashboard(distCm, canopyH, features, vcs, classification, delayMs) {
+  document.getElementById('mAlt').textContent = `${DRONE_ALT_CM} cm`;
+  document.getElementById('mDist').textContent = `${distCm.toFixed(1)} cm`;
+  document.getElementById('mSpeed').textContent = `${GROUNDSPEED.toFixed(1)} m/s`;
+  document.getElementById('mCanopy').textContent = `${canopyH.toFixed(1)} cm`;
+
+  document.getElementById('fAlt').textContent = DRONE_ALT_CM;
+  document.getElementById('fDist').textContent = distCm.toFixed(1);
+  document.getElementById('fCanopy').textContent = canopyH.toFixed(1);
+
+  document.getElementById('mWinCount').textContent = `${windowBuffer.length} / ${WINDOW_SIZE}`;
+  const cells = document.querySelectorAll('.window-cell');
+  cells.forEach((c, i) => {
+    c.classList.toggle('filled', i < windowBuffer.length);
+    c.classList.toggle('active', i === windowBuffer.length - 1);
+    if (i < windowBuffer.length) {
+      c.textContent = windowBuffer[i].toFixed(0);
+    } else {
+      c.textContent = '';
+    }
+  });
+
+  if (features) {
+    document.getElementById('mStdD').textContent = `${features.std.toFixed(3)} cm`;
+    document.getElementById('mGradVar').textContent = `${features.gradVar.toFixed(3)} cm²`;
+    document.getElementById('mCanopyMean').textContent = `${features.canopyMean.toFixed(1)} cm`;
+    document.getElementById('fStdD').textContent = features.std.toFixed(3);
+    document.getElementById('fGradVar').textContent = features.gradVar.toFixed(3);
+
+    const stdN = vcsNorm(features.std, VCS_STD_MAX_CM);
+    const gradN = vcsNorm(features.gradVar, VCS_GRAD_VAR_MAX_CM2);
+    document.getElementById('fStdN').textContent = stdN.toFixed(4);
+    document.getElementById('fGradN').textContent = gradN.toFixed(4);
+    document.getElementById('fStdN2').textContent = stdN.toFixed(4);
+    document.getElementById('fGradN2').textContent = gradN.toFixed(4);
+    document.getElementById('fVCS').textContent = vcs.toFixed(4);
+
+    document.getElementById('vcsGaugeFill').style.width = `${vcs * 100}%`;
+    const gaugeColor = vcs >= 0.75 ? 'linear-gradient(90deg,#ef4444,#dc2626)' :
+                       vcs >= 0.50 ? 'linear-gradient(90deg,#f59e0b,#d97706)' :
+                       vcs >= 0.25 ? 'linear-gradient(90deg,#22c55e,#16a34a)' :
+                                     'linear-gradient(90deg,#38bdf8,#0ea5e9)';
+    document.getElementById('vcsGaugeFill').style.background = gaugeColor;
+    const vcsBig = document.getElementById('vcsBig');
+    vcsBig.textContent = vcs.toFixed(2);
+    vcsBig.style.color = densityColor(classification.density);
+  }
+
+  if (classification) {
+    const badge = document.getElementById('densityBadge');
+    badge.textContent = classification.density;
+    badge.className = `density-badge density-${classification.density}`;
+    document.getElementById('mPWM').textContent = `${classification.pwm} / 255`;
+    const pwmPct = (classification.pwm / 255) * 100;
+    const pwmFill = document.getElementById('pwmBarFill');
+    pwmFill.style.width = `${pwmPct}%`;
+    pwmFill.style.background = densityColor(classification.density);
+  }
+
+  document.getElementById('fGndSpd').textContent = `${GROUNDSPEED.toFixed(1)} m/s`;
+  if (delayMs !== null && delayMs >= 0) {
+    document.getElementById('fDelay').textContent = `${delayMs.toFixed(0)}`;
+    document.getElementById('mDelay').textContent = `${delayMs.toFixed(0)} ms`;
+    document.getElementById('delayBarFill').style.width = `${Math.min(100, (delayMs / 1000) * 100)}%`;
+    document.getElementById('mSprayStatus').textContent = classification && classification.pwm > 0 ? '🟢 SPRAYING' : '⚪ OFF';
+    document.getElementById('mSprayStatus').style.color = classification && classification.pwm > 0 ? '#22c55e' : '#64748b';
+  }
+}
+
+function updatePipelineSteps(stage) {
+  const ids = ['psSensor', 'psWindow', 'psFeature', 'psVCS', 'psClass', 'psPWM', 'psSpray'];
+  const cards = ['cardSensor', 'cardWindow', 'cardFeature', 'cardVCS', 'cardClass', 'cardClass', 'cardSpray'];
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('active', 'done');
+    if (i < stage) el.classList.add('done');
+    else if (i === stage) el.classList.add('active');
+  });
+
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  const activeCard = document.getElementById(cards[Math.min(stage, cards.length - 1)]);
+  if (activeCard) activeCard.classList.add('active');
+}
+
+let lastTime = 0;
+let sampleAccum = 0;
+
+function animate(timestamp) {
+  if (!lastTime) lastTime = timestamp;
+  const rawDt = (timestamp - lastTime) / 1000;
+  lastTime = timestamp;
+
+  if (paused) {
+    requestAnimationFrame(animate);
+    return;
+  }
+
+  const dt = rawDt * speed;
+  simTime += dt;
+
+  droneX += dt * 40;
+  if (droneX >= TERRAIN_LEN) droneX -= TERRAIN_LEN;
+
+  const w = canvas.width;
+  const h = canvas.height;
+  if (w === 0 || h === 0) { requestAnimationFrame(animate); return; }
+
+  sampleAccum += dt;
+  const sampleInterval = 0.1;
+  if (sampleAccum >= sampleInterval) {
+    sampleAccum -= sampleInterval;
+    processSample();
+  }
+
+  stageTimer += dt;
+  if (stageTimer > 0.15) {
+    stageTimer = 0;
+    pipelineStage = (pipelineStage + 1) % 7;
+    updatePipelineSteps(pipelineStage);
+  }
+
+  ctx.clearRect(0, 0, w, h);
+
+  drawSky(w, h);
+  const groundY = drawGround(w, h, droneX);
+  drawCanopy(w, h, groundY, droneX);
+
+  const dcx = w * 0.35;
+  const dcy = h * 0.25;
+
+  const tx = Math.floor(droneX + dcx * 0.7);
+  const tidx = ((tx % TERRAIN_LEN) + TERRAIN_LEN) % TERRAIN_LEN;
+  const ch = terrainHeights[tidx];
+  const gOff = (groundLevel[tidx] || 0) * 0.15;
+  const surfaceY = groundY + gOff - ch * (h * 0.0025);
+
+  if (ch > 3) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(34,197,94,0.4)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    const bracketX = dcx + 15;
+    ctx.beginPath(); ctx.moveTo(bracketX, surfaceY); ctx.lineTo(bracketX + 8, surfaceY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bracketX, groundY + gOff); ctx.lineTo(bracketX + 8, groundY + gOff); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bracketX + 4, surfaceY); ctx.lineTo(bracketX + 4, groundY + gOff); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = 'rgba(34,197,94,0.7)';
+    ctx.font = '9px "JetBrains Mono"';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${ch.toFixed(0)} cm`, bracketX + 12, (surfaceY + groundY + gOff) / 2 + 3);
+  }
+
+  drawLidarBeam(dcx, dcy, surfaceY);
+  drawDrone(dcx, dcy);
+
+  if (lastPWM > 0) {
+    emitSpray(dcx + 24, dcy + 22, lastPWM);
+  }
+  drawSprayParticles(dcx, dcy);
+
+  drawCanvasOverlays(w, h);
+
+  ctx.fillStyle = densityColor(lastDensity);
+  ctx.globalAlpha = 0.6;
+  ctx.fillRect(0, 0, w, 3);
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.font = '10px "JetBrains Mono"';
+  ctx.textAlign = 'right';
+  ctx.fillText(`T = ${simTime.toFixed(1)}s  |  X = ${droneX.toFixed(0)}px  |  Sample #${sampleCounter}`, w - 12, 18);
+
+  requestAnimationFrame(animate);
+}
+
+function processSample() {
+  sampleCounter++;
+  const tx = Math.floor(droneX);
+  const tidx = ((tx % TERRAIN_LEN) + TERRAIN_LEN) % TERRAIN_LEN;
+  const ch = terrainHeights[tidx];
+
+  const noise = (Math.random() - 0.5) * 2;
+  const distCm = Math.max(1, DRONE_ALT_CM - ch + noise);
+  const canopyH = Math.max(0, DRONE_ALT_CM - distCm);
+
+  windowBuffer.push(distCm);
+  windowCanopyBuffer.push(canopyH);
+
+  let features = lastFeatures;
+  let vcs = lastVCS;
+  let classification = { density: lastDensity, pwm: lastPWM };
+  let delayMs = lastDelay;
+
+  if (windowBuffer.length >= WINDOW_SIZE) {
+    const std = popStd(windowBuffer);
+    const gradVar = gradientVariance(windowBuffer);
+    const canopyMean = popMean(windowCanopyBuffer);
+    features = { std, gradVar, canopyMean };
+
+    vcs = calculateVCS(std, gradVar);
+    classification = classifyVCS(vcs, canopyMean);
+    delayMs = calcSprayDelay(GROUNDSPEED);
+
+    lastFeatures = features;
+    lastVCS = vcs;
+    lastDensity = classification.density;
+    lastPWM = classification.pwm;
+    lastDelay = delayMs;
+
+    windowBuffer = [];
+    windowCanopyBuffer = [];
+  }
+
+  updateDashboard(distCm, canopyH, features, vcs, classification, delayMs);
+}
+
+function togglePause() {
+  paused = !paused;
+  const btn = document.getElementById('btnPause');
+  btn.textContent = paused ? '▶ Play' : '⏸ Pause';
+  btn.classList.toggle('pause', !paused);
+}
+
+function resetSim() {
+  simTime = 0;
+  droneX = 0;
+  windowBuffer = [];
+  windowCanopyBuffer = [];
+  lastFeatures = null;
+  lastVCS = 0;
+  lastDensity = 'NONE';
+  lastPWM = 0;
+  lastDelay = 0;
+  pipelineStage = 0;
+  stageTimer = 0;
+  sprayParticles = [];
+  sampleCounter = 0;
+  sampleAccum = 0;
+  generateTerrain();
+}
+
+document.getElementById('speedSlider').addEventListener('input', (e) => {
+  speed = parseFloat(e.target.value);
+  document.getElementById('speedVal').textContent = speed.toFixed(1) + '\u00d7';
+});
+
+document.getElementById('terrainSelect').addEventListener('change', (e) => {
+  terrainProfile = e.target.value;
+  resetSim();
+});
+
+function init() {
+  const cellsContainer = document.getElementById('windowCells');
+  for (let i = 0; i < WINDOW_SIZE; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'window-cell';
+    cellsContainer.appendChild(cell);
+  }
+
+  generateTerrain();
+  resizeCanvas();
+  requestAnimationFrame(animate);
+}
+
+init();
+</script>
+
+</body>
+</html>

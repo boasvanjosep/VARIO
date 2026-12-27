@@ -1,0 +1,23 @@
+# Implementation checklist
+
+- [ ] Laptop Python environment
+- [ ] Simulator produces CSV
+- [ ] Processor produces prescription map
+- [ ] Unit tests pass
+- [ ] ESP32 demo firmware compiles/uploads
+- [ ] Serial demo verified
+- [ ] SD test verified
+- [ ] Pump PWM bench test with pump disconnected first
+- [ ] Cube telemetry UART identified
+- [ ] MAVLink heartbeat received
+- [ ] GPS received
+- [ ] OPTICAL_FLOW verified
+- [ ] DISTANCE_SENSOR verified
+- [ ] Real sensor logs collected
+- [ ] VCS calibrated against real data
+- [ ] PWM-to-flow curve measured
+- [ ] SCAN dry-run
+- [ ] Prescription replay
+- [ ] SPRAY dry-run
+- [ ] Ground test
+- [ ] Controlled flight test
