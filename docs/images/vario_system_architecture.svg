@@ -6,112 +6,106 @@
     <marker id="aGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 8 5 L 0 9 z" fill="#166534"/>
     </marker>
-    <marker id="aAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309"/>
-    </marker>
-    <marker id="aSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1e3a5f"/>
+    <marker id="aWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#9a3412"/>
     </marker>
     <marker id="aRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 8 5 L 0 9 z" fill="#991b1b"/>
     </marker>
     <pattern id="soilHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="8" stroke="#a8a29e" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#7c837b" stroke-width="1"/>
+    </pattern>
+    <pattern id="gapHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#b5bbb3" stroke-width="1"/>
     </pattern>
   </defs>
 
-  <!-- Architectural paper canvas -->
-  <rect width="1280" height="720" fill="#f7f7f4"/>
-  <rect x="28" y="28" width="1224" height="664" fill="#ffffff" stroke="#d4d4ce" stroke-width="1"/>
+  <!-- Canvas -->
+  <rect width="1280" height="720" fill="#f6f7f5"/>
+  <rect x="28" y="28" width="1224" height="664" fill="#ffffff" stroke="#868d85" stroke-width="1"/>
 
-  <!-- Editorial Header -->
-  <text x="64" y="72" fill="#18181b" font-size="28" font-weight="800" letter-spacing="-0.6">VARIO System Architecture</text>
-  <text x="64" y="96" fill="#52525b" font-size="13.5">Orthographic sensing geometry, decoupled Flight/Spray control boundary &amp; offline analytics pipeline</text>
+  <!-- Editorial Header (Sentence case, no ALL-CAPS eyebrow) -->
+  <text x="64" y="72" fill="#18181b" font-size="28" font-weight="800" letter-spacing="-0.5">VARIO System Architecture</text>
+  <text x="64" y="96" fill="#4a4f4a" font-size="13.5">Orthographic sensing geometry, decoupled Flight/Spray control boundary &amp; offline analytics pipeline</text>
 
-  <text x="1216" y="66" text-anchor="end" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">SCHEMATIC: SYS-ARCH-02</text>
-  <text x="1216" y="84" text-anchor="end" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">DELAY COMP: Δt = 0.30 m / v</text>
-  <text x="1216" y="100" text-anchor="end" fill="#b45309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">ISOLATION: ONE-WAY MAVLINK</text>
+  <text x="1216" y="66" text-anchor="end" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">Schematic: SYS-ARCH-03</text>
+  <text x="1216" y="83" text-anchor="end" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Delay comp: Δt = 0.30 m / v</text>
+  <text x="1216" y="100" text-anchor="end" fill="#9a3412" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">Isolation: one-way MAVLink</text>
 
   <line x1="64" y1="118" x2="1216" y2="118" stroke="#18181b" stroke-width="2"/>
 
-  <!-- Vertical section dividers -->
-  <line x1="468" y1="118" x2="468" y2="656" stroke="#d4d4ce" stroke-width="1"/>
-  <line x1="922" y1="118" x2="922" y2="656" stroke="#d4d4ce" stroke-width="1"/>
+  <!-- Column dividers -->
+  <line x1="468" y1="118" x2="468" y2="654" stroke="#d8dcd6" stroke-width="1"/>
+  <line x1="922" y1="118" x2="922" y2="654" stroke="#d8dcd6" stroke-width="1"/>
 
   <!-- ====================================================================== -->
   <!-- SECTION A: ORTHOGRAPHIC SENSING & SPRAY GEOMETRY                        -->
   <!-- ====================================================================== -->
-  <text x="64" y="144" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.8">A · SENSING &amp; DELAY GEOMETRY</text>
-  <text x="64" y="160" fill="#71717a" font-size="11">Side-elevation schematic (not to scale)</text>
+  <text x="64" y="144" fill="#18181b" font-size="12.5" font-weight="700">A. Sensing &amp; delay geometry</text>
+  <text x="64" y="162" fill="#4a4f4a" font-size="11">Side-elevation schematic (not to scale)</text>
 
-  <!-- Flight velocity vector -->
-  <line x1="330" y1="196" x2="418" y2="196" stroke="#18181b" stroke-width="1.6" marker-end="url(#aInk)"/>
+  <!-- Velocity vector -->
+  <line x1="330" y1="196" x2="420" y2="196" stroke="#18181b" stroke-width="1.6" marker-end="url(#aInk)"/>
   <text x="330" y="187" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">velocity v (m/s)</text>
 
-  <!-- Clean CAD line-art quadcopter -->
+  <!-- CAD line-art quadcopter -->
   <g transform="translate(88, 224)">
-    <!-- Crossbar & arms -->
     <line x1="28" y1="20" x2="262" y2="20" stroke="#18181b" stroke-width="3.5" stroke-linecap="square"/>
-    <!-- Left motor & prop -->
     <rect x="20" y="6" width="16" height="16" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
     <line x1="-10" y1="2" x2="66" y2="2" stroke="#18181b" stroke-width="2"/>
     <line x1="28" y1="2" x2="28" y2="6" stroke="#18181b" stroke-width="1.5"/>
-    <!-- Right motor & prop -->
     <rect x="254" y="6" width="16" height="16" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
     <line x1="224" y1="2" x2="300" y2="2" stroke="#18181b" stroke-width="2"/>
     <line x1="262" y1="2" x2="262" y2="6" stroke="#18181b" stroke-width="1.5"/>
-    <!-- Center fuselage (Cube Orange+ housing) -->
-    <rect x="98" y="8" width="94" height="32" fill="#f7f7f4" stroke="#18181b" stroke-width="1.8"/>
-    <rect x="116" y="16" width="58" height="16" fill="#166534" fill-opacity="0.14" stroke="#166534" stroke-width="1"/>
-    <text x="145" y="27" text-anchor="middle" fill="#14532d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700">CUBE+</text>
-    <!-- Landing skids -->
-    <path d="M 110 40 L 96 76 M 180 40 L 194 76 M 78 76 L 212 76" stroke="#52525b" stroke-width="2.2" fill="none"/>
+    <rect x="98" y="8" width="94" height="32" fill="#f6f7f5" stroke="#18181b" stroke-width="1.8"/>
+    <rect x="114" y="15" width="62" height="18" fill="#eef6f0" stroke="#166534" stroke-width="1"/>
+    <text x="145" y="28" text-anchor="middle" fill="#14532d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">Cube+</text>
+    <path d="M 110 40 L 96 76 M 180 40 L 194 76 M 78 76 L 212 76" stroke="#4a4f4a" stroke-width="2.2" fill="none"/>
     <!-- Rear nozzle (x=78 local -> x=166 global) -->
-    <line x1="78" y1="22" x2="78" y2="54" stroke="#1e3a5f" stroke-width="2.2"/>
-    <polygon points="70,54 86,54 82,64 74,64" fill="#1e3a5f"/>
-    <text x="78" y="-7" text-anchor="middle" fill="#1e3a5f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700">NOZZLE</text>
-    <!-- Front LiDAR sensor (x=226 local -> x=314 global) -->
-    <rect x="214" y="22" width="24" height="20" fill="#166534"/>
-    <text x="226" y="35" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" font-weight="700">ToF</text>
-    <text x="226" y="-7" text-anchor="middle" fill="#166534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700">LiDAR</text>
+    <line x1="78" y1="22" x2="78" y2="54" stroke="#18181b" stroke-width="2.2"/>
+    <polygon points="70,54 86,54 82,64 74,64" fill="#18181b"/>
+    <text x="78" y="-9" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">Nozzle</text>
+    <!-- Front LiDAR (x=226 local -> x=314 global) -->
+    <rect x="212" y="22" width="28" height="21" fill="#166534"/>
+    <text x="226" y="36" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700">ToF</text>
+    <text x="226" y="-9" text-anchor="middle" fill="#166534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">LiDAR</text>
   </g>
 
-  <!-- CAD Dimension line: 0.30 m sensor-to-nozzle offset -->
-  <line x1="166" y1="316" x2="166" y2="334" stroke="#b45309" stroke-width="1"/>
-  <line x1="314" y1="316" x2="314" y2="334" stroke="#b45309" stroke-width="1"/>
-  <line x1="166" y1="326" x2="314" y2="326" stroke="#b45309" stroke-width="1.4" marker-end="url(#aAmber)"/>
-  <line x1="200" y1="326" x2="166" y2="326" stroke="#b45309" stroke-width="1.4" marker-end="url(#aAmber)"/>
-  <rect x="195" y="315" width="90" height="21" fill="#ffffff"/>
-  <text x="240" y="329" text-anchor="middle" fill="#b45309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">d = 0.30 m</text>
+  <!-- CAD Dimension line: d = 0.30 m -->
+  <line x1="166" y1="316" x2="166" y2="334" stroke="#9a3412" stroke-width="1"/>
+  <line x1="314" y1="316" x2="314" y2="334" stroke="#9a3412" stroke-width="1"/>
+  <line x1="166" y1="326" x2="314" y2="326" stroke="#9a3412" stroke-width="1.5" marker-end="url(#aWarn)"/>
+  <line x1="200" y1="326" x2="166" y2="326" stroke="#9a3412" stroke-width="1.5" marker-end="url(#aWarn)"/>
+  <rect x="195" y="314" width="90" height="22" fill="#ffffff"/>
+  <text x="240" y="329" text-anchor="middle" fill="#9a3412" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">d = 0.30 m</text>
 
-  <!-- Spray cone from Nozzle (x=166) -->
-  <polygon points="166,288 124,492 208,492" fill="#1e3a5f" fill-opacity="0.08" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="4,3"/>
-  <g fill="#1e3a5f" opacity="0.55">
-    <circle cx="156" cy="350" r="1.4"/><circle cx="176" cy="364" r="1.4"/><circle cx="164" cy="384" r="1.5"/>
-    <circle cx="148" cy="412" r="1.5"/><circle cx="182" cy="422" r="1.5"/><circle cx="158" cy="448" r="1.6"/>
-    <circle cx="172" cy="462" r="1.4"/><circle cx="138" cy="468" r="1.5"/><circle cx="192" cy="472" r="1.5"/>
+  <!-- Spray cone from Nozzle -->
+  <polygon points="166,288 124,492 208,492" fill="#18181b" fill-opacity="0.06" stroke="#4a4f4a" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <g fill="#18181b" opacity="0.55">
+    <circle cx="156" cy="352" r="1.5"/><circle cx="176" cy="366" r="1.5"/><circle cx="164" cy="386" r="1.6"/>
+    <circle cx="148" cy="414" r="1.6"/><circle cx="182" cy="424" r="1.6"/><circle cx="158" cy="450" r="1.6"/>
+    <circle cx="172" cy="464" r="1.5"/><circle cx="138" cy="470" r="1.6"/><circle cx="192" cy="474" r="1.6"/>
   </g>
-  <text x="114" y="400" text-anchor="end" fill="#1e3a5f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">ACTUATED</text>
-  <text x="114" y="413" text-anchor="end" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">at t + Δt</text>
+  <text x="114" y="396" text-anchor="end" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">Sprayed</text>
+  <text x="114" y="411" text-anchor="end" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">at t + Δt</text>
 
-  <!-- LiDAR ray from ToF (x=314) -->
-  <polygon points="314,266 286,492 342,492" fill="#166534" fill-opacity="0.08" stroke="#166534" stroke-width="1" stroke-dasharray="4,3"/>
-  <line x1="314" y1="266" x2="314" y2="492" stroke="#166534" stroke-width="1.2"/>
-  <text x="352" y="400" fill="#166534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">VL53L0X</text>
-  <text x="352" y="413" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">sampled at t</text>
+  <!-- LiDAR cone from ToF -->
+  <polygon points="314,267 286,492 342,492" fill="#166534" fill-opacity="0.08" stroke="#166534" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <line x1="314" y1="267" x2="314" y2="492" stroke="#166534" stroke-width="1.3"/>
+  <text x="352" y="396" fill="#166534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">VL53L0X</text>
+  <text x="352" y="411" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">at time t</text>
 
-  <!-- Ground datum & cross-hatched soil layer -->
+  <!-- Ground datum -->
   <line x1="64" y1="538" x2="438" y2="538" stroke="#18181b" stroke-width="1.8"/>
-  <rect x="64" y="538" width="374" height="14" fill="url(#soilHatch)" stroke="#d4d4ce" stroke-width="0.8"/>
+  <rect x="64" y="538" width="374" height="14" fill="url(#soilHatch)" stroke="#868d85" stroke-width="0.9"/>
 
-  <!-- Height reference dashed ticks (labels placed cleanly in right open space) -->
-  <line x1="64" y1="448" x2="438" y2="448" stroke="#d4d4ce" stroke-width="0.8" stroke-dasharray="2,3"/>
-  <text x="436" y="443" text-anchor="end" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">55 cm (DENSE)</text>
-  <line x1="64" y1="494" x2="438" y2="494" stroke="#d4d4ce" stroke-width="0.8" stroke-dasharray="2,3"/>
-  <text x="436" y="489" text-anchor="end" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">25 cm (MED)</text>
+  <!-- Height reference dashed ticks (labels in right open space, AA contrast) -->
+  <line x1="64" y1="448" x2="438" y2="448" stroke="#b5bbb3" stroke-width="1" stroke-dasharray="2,3"/>
+  <text x="436" y="443" text-anchor="end" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">55 cm (dense)</text>
+  <line x1="64" y1="494" x2="438" y2="494" stroke="#b5bbb3" stroke-width="1" stroke-dasharray="2,3"/>
+  <text x="436" y="489" text-anchor="end" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">25 cm (medium)</text>
 
-  <!-- Botanical rice clumps (clean flat line-art) -->
-  <!-- DENSE (x=114) -->
+  <!-- Rice clumps -->
   <g stroke="#14532d" stroke-width="2.6" stroke-linecap="round" fill="none">
     <path d="M 114 538 Q 96 492 86 456"/>
     <path d="M 114 538 Q 104 486 100 444"/>
@@ -119,238 +113,243 @@
     <path d="M 114 538 Q 124 486 130 448"/>
     <path d="M 114 538 Q 134 494 144 462"/>
   </g>
-  <!-- MEDIUM (x=212) -->
   <g stroke="#166534" stroke-width="2.3" stroke-linecap="round" fill="none">
     <path d="M 212 538 Q 200 508 192 486"/>
     <path d="M 212 538 Q 210 500 212 478"/>
     <path d="M 212 538 Q 222 504 230 486"/>
     <path d="M 212 538 Q 230 514 238 498"/>
   </g>
-  <!-- SPARSE (x=304) -->
-  <g stroke="#4d7c0f" stroke-width="2" stroke-linecap="round" fill="none">
+  <g stroke="#3f6212" stroke-width="2.1" stroke-linecap="round" fill="none">
     <path d="M 304 538 Q 296 520 290 508"/>
     <path d="M 304 538 Q 304 516 306 502"/>
     <path d="M 304 538 Q 312 522 318 510"/>
   </g>
-  <!-- Bare-soil gap indicator (x=358..424) -->
-  <text x="392" y="528" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700">BARE SOIL</text>
+  <text x="394" y="529" text-anchor="middle" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">Bare soil</text>
 
-  <!-- Calibration legend table below soil -->
-  <g transform="translate(64, 566)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">
-    <rect width="374" height="68" fill="#f9f9f6" stroke="#d4d4ce" stroke-width="1"/>
-    <line x1="93.5" y1="0" x2="93.5" y2="68" stroke="#e4e4df"/>
-    <line x1="187" y1="0" x2="187" y2="68" stroke="#e4e4df"/>
-    <line x1="280.5" y1="0" x2="280.5" y2="68" stroke="#e4e4df"/>
+  <!-- Calibration table -->
+  <g transform="translate(64, 566)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">
+    <rect width="374" height="68" fill="#f1f3f0" stroke="#7c837b" stroke-width="1"/>
+    <line x1="93.5" y1="0" x2="93.5" y2="68" stroke="#c7ccc4"/>
+    <line x1="187" y1="0" x2="187" y2="68" stroke="#c7ccc4"/>
+    <line x1="280.5" y1="0" x2="280.5" y2="68" stroke="#c7ccc4"/>
 
-    <text x="47" y="18" text-anchor="middle" fill="#14532d" font-weight="700">DENSE</text>
-    <text x="47" y="34" text-anchor="middle" fill="#52525b">≥55cm · ≥70%</text>
+    <text x="47" y="18" text-anchor="middle" fill="#14532d" font-weight="700">Dense</text>
+    <text x="47" y="34" text-anchor="middle" fill="#4a4f4a" font-size="9.2">≥55cm · ≥70%</text>
     <text x="47" y="50" text-anchor="middle" fill="#18181b" font-weight="700">PWM 110</text>
-    <text x="47" y="62" text-anchor="middle" fill="#71717a" font-size="8.5">~20 ml/s</text>
+    <text x="47" y="63" text-anchor="middle" fill="#4a4f4a" font-size="9">~20 ml/s</text>
 
-    <text x="140" y="18" text-anchor="middle" fill="#166534" font-weight="700">MEDIUM</text>
-    <text x="140" y="34" text-anchor="middle" fill="#52525b">≥25cm | ≥50%</text>
+    <text x="140" y="18" text-anchor="middle" fill="#166534" font-weight="700">Medium</text>
+    <text x="140" y="34" text-anchor="middle" fill="#4a4f4a" font-size="9.2">≥25cm | ≥50%</text>
     <text x="140" y="50" text-anchor="middle" fill="#18181b" font-weight="700">PWM 85</text>
-    <text x="140" y="62" text-anchor="middle" fill="#71717a" font-size="8.5">~14 ml/s</text>
+    <text x="140" y="63" text-anchor="middle" fill="#4a4f4a" font-size="9">~14 ml/s</text>
 
-    <text x="234" y="18" text-anchor="middle" fill="#4d7c0f" font-weight="700">SPARSE</text>
-    <text x="234" y="34" text-anchor="middle" fill="#52525b">≥7cm · ≥20%</text>
+    <text x="234" y="18" text-anchor="middle" fill="#3f6212" font-weight="700">Sparse</text>
+    <text x="234" y="34" text-anchor="middle" fill="#4a4f4a" font-size="9.2">≥7cm · ≥20%</text>
     <text x="234" y="50" text-anchor="middle" fill="#18181b" font-weight="700">PWM 65</text>
-    <text x="234" y="62" text-anchor="middle" fill="#71717a" font-size="8.5">~8 ml/s</text>
+    <text x="234" y="63" text-anchor="middle" fill="#4a4f4a" font-size="9">~8 ml/s</text>
 
-    <text x="327" y="18" text-anchor="middle" fill="#71717a" font-weight="700">NONE (GAP)</text>
-    <text x="327" y="34" text-anchor="middle" fill="#52525b">&lt;7cm | &lt;20%</text>
+    <text x="327" y="18" text-anchor="middle" fill="#4a4f4a" font-weight="700">None (gap)</text>
+    <text x="327" y="34" text-anchor="middle" fill="#4a4f4a" font-size="9.2">&lt;7cm | &lt;20%</text>
     <text x="327" y="50" text-anchor="middle" fill="#991b1b" font-weight="700">PWM 0</text>
-    <text x="327" y="62" text-anchor="middle" fill="#71717a" font-size="8.5">OFF</text>
+    <text x="327" y="63" text-anchor="middle" fill="#4a4f4a" font-size="9">OFF</text>
   </g>
 
   <!-- ====================================================================== -->
   <!-- SECTION B: DECOUPLED CONTROL BLOCK DIAGRAM                              -->
   <!-- ====================================================================== -->
-  <text x="498" y="144" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.8">B · DECOUPLED CONTROL ARCHITECTURE</text>
-  <text x="498" y="160" fill="#71717a" font-size="11">Strict isolation: payload MCU cannot command flight</text>
+  <text x="498" y="144" fill="#18181b" font-size="12.5" font-weight="700">B. Decoupled control architecture</text>
+  <text x="498" y="162" fill="#4a4f4a" font-size="11">Strict isolation: payload MCU cannot command flight</text>
 
   <!-- Flight Domain Block -->
-  <rect x="498" y="178" width="394" height="92" fill="#f9faf9" stroke="#166534" stroke-width="1.5"/>
-  <text x="514" y="198" fill="#166534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">FLIGHT DOMAIN · CUBE ORANGE+ / ARDUPILOT</text>
-  <g transform="translate(514, 210)">
-    <rect width="108" height="44" fill="#ffffff" stroke="#d4d4ce"/>
-    <text x="54" y="19" text-anchor="middle" fill="#18181b" font-size="10.8" font-weight="700">MatekSys</text>
-    <text x="54" y="33" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">3901-L0X (MSP)</text>
+  <rect x="498" y="178" width="394" height="92" fill="#eef6f0" fill-opacity="0.65" stroke="#166534" stroke-width="1.5"/>
+  <text x="514" y="199" fill="#14532d" font-size="11" font-weight="700">Flight domain · Cube Orange+ / ArduPilot</text>
+  <g transform="translate(514, 211)">
+    <rect width="108" height="44" fill="#ffffff" stroke="#868d85" stroke-width="1"/>
+    <text x="54" y="19" text-anchor="middle" fill="#18181b" font-size="11" font-weight="700">MatekSys</text>
+    <text x="54" y="34" text-anchor="middle" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">3901-L0X (MSP)</text>
   </g>
-  <line x1="622" y1="232" x2="640" y2="232" stroke="#166534" stroke-width="1.4" marker-end="url(#aGreen)"/>
-  <g transform="translate(642, 210)">
-    <rect width="108" height="44" fill="#ffffff" stroke="#d4d4ce"/>
-    <text x="54" y="19" text-anchor="middle" fill="#18181b" font-size="10.8" font-weight="700">ArduCopter</text>
-    <text x="54" y="33" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">GPS · Grid · RTH</text>
+  <line x1="622" y1="233" x2="640" y2="233" stroke="#166534" stroke-width="1.5" marker-end="url(#aGreen)"/>
+  <g transform="translate(642, 211)">
+    <rect width="108" height="44" fill="#ffffff" stroke="#868d85" stroke-width="1"/>
+    <text x="54" y="19" text-anchor="middle" fill="#18181b" font-size="11" font-weight="700">ArduCopter</text>
+    <text x="54" y="34" text-anchor="middle" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">GPS · Grid · RTH</text>
   </g>
-  <line x1="750" y1="232" x2="768" y2="232" stroke="#166534" stroke-width="1.4" marker-end="url(#aGreen)"/>
-  <g transform="translate(770, 210)">
-    <rect width="106" height="44" fill="#ffffff" stroke="#d4d4ce"/>
-    <text x="53" y="19" text-anchor="middle" fill="#18181b" font-size="10.8" font-weight="700">GCS</text>
-    <text x="53" y="33" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">Mission Planner</text>
+  <line x1="750" y1="233" x2="768" y2="233" stroke="#166534" stroke-width="1.5" marker-end="url(#aGreen)"/>
+  <g transform="translate(770, 211)">
+    <rect width="106" height="44" fill="#ffffff" stroke="#868d85" stroke-width="1"/>
+    <text x="53" y="19" text-anchor="middle" fill="#18181b" font-size="11" font-weight="700">GCS</text>
+    <text x="53" y="34" text-anchor="middle" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Mission Planner</text>
   </g>
 
   <!-- Safety Barrier -->
-  <line x1="498" y1="298" x2="892" y2="298" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6,4"/>
-  <rect x="546" y="287" width="298" height="22" fill="#fffbeb" stroke="#b45309" stroke-width="1"/>
-  <text x="695" y="302" text-anchor="middle" fill="#b45309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">ONE-WAY MAVLINK TELEMETRY BOUNDARY</text>
+  <line x1="498" y1="298" x2="892" y2="298" stroke="#9a3412" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <rect x="542" y="287" width="306" height="22" fill="#fef6ee" stroke="#9a3412" stroke-width="1.1"/>
+  <text x="695" y="302" text-anchor="middle" fill="#9a3412" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">One-way MAVLink telemetry boundary</text>
 
   <!-- Downlink telemetry arrow -->
   <line x1="616" y1="270" x2="616" y2="287" stroke="#18181b" stroke-width="1.5"/>
   <line x1="616" y1="309" x2="616" y2="332" stroke="#18181b" stroke-width="1.5" marker-end="url(#aInk)"/>
-  <text x="606" y="325" text-anchor="end" fill="#52525b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">UART2 · 115200</text>
+  <text x="606" y="325" text-anchor="end" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">UART2 · 115200</text>
 
   <!-- Uplink STATUSTEXT dashed arrow -->
-  <line x1="822" y1="332" x2="822" y2="309" stroke="#71717a" stroke-width="1.2" stroke-dasharray="3,2"/>
-  <line x1="822" y1="287" x2="822" y2="256" stroke="#71717a" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#aInk)"/>
-  <text x="830" y="325" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">STATUSTEXT</text>
+  <line x1="822" y1="332" x2="822" y2="309" stroke="#4a4f4a" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="822" y1="287" x2="822" y2="257" stroke="#4a4f4a" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#aInk)"/>
+  <text x="830" y="325" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">STATUSTEXT</text>
 
   <!-- Spray Domain Block -->
-  <rect x="498" y="334" width="394" height="300" fill="#fafaf8" stroke="#18181b" stroke-width="1.5"/>
-  <text x="514" y="354" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">SPRAY DOMAIN · ESP32 WROOM-32 PAYLOAD</text>
+  <rect x="498" y="334" width="394" height="300" fill="#f6f7f5" stroke="#18181b" stroke-width="1.5"/>
+  <text x="514" y="355" fill="#18181b" font-size="11" font-weight="700">Spray domain · ESP32 WROOM-32 payload</text>
 
-  <!-- Main vertical signal chain -->
+  <!-- Vertical signal chain -->
   <g transform="translate(514, 368)">
-    <rect width="218" height="38" fill="#ffffff" stroke="#18181b" stroke-width="1"/>
-    <text x="109" y="17" text-anchor="middle" fill="#18181b" font-size="11" font-weight="700">mavlink_receiver</text>
-    <text x="109" y="31" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">v1/v2 Parser · X.25 CRC</text>
+    <rect width="218" height="38" fill="#ffffff" stroke="#868d85" stroke-width="1"/>
+    <text x="109" y="17" text-anchor="middle" fill="#18181b" font-size="11.5" font-weight="700">mavlink_receiver</text>
+    <text x="109" y="31" text-anchor="middle" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">v1/v2 parser · X.25 CRC</text>
   </g>
   <line x1="623" y1="406" x2="623" y2="420" stroke="#18181b" stroke-width="1.4" marker-end="url(#aInk)"/>
 
   <g transform="translate(514, 422)">
-    <rect width="218" height="38" fill="#ffffff" stroke="#18181b" stroke-width="1"/>
-    <text x="109" y="17" text-anchor="middle" fill="#18181b" font-size="11" font-weight="700">feature_extractor</text>
-    <text x="109" y="31" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">10-Sample FIFO @ 25 Hz</text>
+    <rect width="218" height="38" fill="#ffffff" stroke="#868d85" stroke-width="1"/>
+    <text x="109" y="17" text-anchor="middle" fill="#18181b" font-size="11.5" font-weight="700">feature_extractor</text>
+    <text x="109" y="31" text-anchor="middle" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">10-sample FIFO @ 25 Hz</text>
   </g>
   <line x1="623" y1="460" x2="623" y2="474" stroke="#18181b" stroke-width="1.4" marker-end="url(#aInk)"/>
 
   <g transform="translate(514, 476)">
-    <rect width="218" height="38" fill="#f0fdf4" stroke="#166534" stroke-width="1.1"/>
-    <text x="109" y="17" text-anchor="middle" fill="#14532d" font-size="11" font-weight="700">vcs_engine</text>
-    <text x="109" y="31" text-anchor="middle" fill="#166534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">P90 + Cov · 3-Hit Gap Cutoff</text>
+    <rect width="218" height="38" fill="#eef6f0" stroke="#166534" stroke-width="1.2"/>
+    <text x="109" y="17" text-anchor="middle" fill="#14532d" font-size="11.5" font-weight="700">vcs_engine</text>
+    <text x="109" y="31" text-anchor="middle" fill="#166534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">P90 + cov · 3-hit gap cutoff</text>
   </g>
   <line x1="623" y1="514" x2="623" y2="528" stroke="#18181b" stroke-width="1.4" marker-end="url(#aInk)"/>
 
   <g transform="translate(514, 530)">
-    <rect width="218" height="38" fill="#ffffff" stroke="#18181b" stroke-width="1"/>
-    <text x="109" y="17" text-anchor="middle" fill="#18181b" font-size="11" font-weight="700">spray_queue</text>
-    <text x="109" y="31" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">32-Slot Ring Buffer · Δt=0.30/v</text>
+    <rect width="218" height="38" fill="#ffffff" stroke="#868d85" stroke-width="1"/>
+    <text x="109" y="17" text-anchor="middle" fill="#18181b" font-size="11.5" font-weight="700">spray_queue</text>
+    <text x="109" y="31" text-anchor="middle" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">32-slot ring buffer · Δt=0.30/v</text>
   </g>
-  <line x1="623" y1="568" x2="623" y2="582" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#aSlate)"/>
+  <line x1="623" y1="568" x2="623" y2="582" stroke="#18181b" stroke-width="1.6" marker-end="url(#aInk)"/>
 
   <g transform="translate(514, 584)">
-    <rect width="218" height="36" fill="#1e3a5f"/>
+    <rect width="218" height="36" fill="#18181b"/>
     <text x="109" y="22" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">MOSFET PWM → 12V Pump</text>
   </g>
 
-  <!-- Orthogonal safety interlock box -->
+  <!-- Safety interlock box -->
   <g transform="translate(758, 404)">
-    <rect width="118" height="68" fill="#fef2f2" stroke="#991b1b" stroke-width="1.1"/>
-    <text x="59" y="19" text-anchor="middle" fill="#991b1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">safety.cpp</text>
-    <text x="59" y="34" text-anchor="middle" fill="#7f1d1d" font-size="9">Armed · HB ≤ 3s</text>
-    <text x="59" y="47" text-anchor="middle" fill="#7f1d1d" font-size="9">GPS ≤ 2s · VFR</text>
-    <text x="59" y="60" text-anchor="middle" fill="#7f1d1d" font-size="9" font-weight="700">Fail-Closed Ref</text>
+    <rect width="118" height="68" fill="#fef2f2" stroke="#991b1b" stroke-width="1.2"/>
+    <text x="59" y="19" text-anchor="middle" fill="#991b1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">safety.cpp</text>
+    <text x="59" y="34" text-anchor="middle" fill="#7f1d1d" font-size="9.2">Armed · HB ≤ 3s</text>
+    <text x="59" y="47" text-anchor="middle" fill="#7f1d1d" font-size="9.2">GPS ≤ 2s · VFR</text>
+    <text x="59" y="60" text-anchor="middle" fill="#7f1d1d" font-size="9.2" font-weight="700">Fail-closed ref</text>
   </g>
-  <!-- Clean orthogonal line safety -> spray_queue gate -->
   <polyline points="817,472 817,492 744,492 744,548 734,548" fill="none" stroke="#991b1b" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#aRed)"/>
 
   <!-- SD Logger box -->
   <g transform="translate(758, 520)">
-    <rect width="118" height="72" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.1"/>
-    <text x="59" y="20" text-anchor="middle" fill="#1e3a5f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">sd_logger</text>
-    <text x="59" y="37" text-anchor="middle" fill="#52525b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">SPI FAT32</text>
-    <text x="59" y="50" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">scan_001.csv</text>
-    <text x="59" y="63" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">spray_log.csv</text>
+    <rect width="118" height="72" fill="#ffffff" stroke="#868d85" stroke-width="1.2"/>
+    <text x="59" y="20" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">sd_logger</text>
+    <text x="59" y="37" text-anchor="middle" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">SPI FAT32</text>
+    <text x="59" y="50" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">scan_001.csv</text>
+    <text x="59" y="63" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">spray_log.csv</text>
   </g>
-  <!-- Clean orthogonal taps into sd_logger -->
-  <polyline points="732,504 758,504 758,532" fill="none" stroke="#1e3a5f" stroke-width="1.2"/>
-  <circle cx="732" cy="504" r="2.2" fill="#1e3a5f"/>
-  <line x1="732" y1="558" x2="756" y2="558" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#aSlate)"/>
+  <polyline points="732,504 758,504 758,532" fill="none" stroke="#4a4f4a" stroke-width="1.2"/>
+  <circle cx="732" cy="504" r="2.2" fill="#18181b"/>
+  <line x1="732" y1="558" x2="756" y2="558" stroke="#4a4f4a" stroke-width="1.2" marker-end="url(#aInk)"/>
 
-  <!-- Link sd_logger -> Section C -->
-  <line x1="876" y1="556" x2="948" y2="556" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#aSlate)"/>
-  <text x="907" y="547" text-anchor="middle" fill="#1e3a5f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700">CSV</text>
+  <!-- SD -> Analytics CSV arrow -->
+  <line x1="876" y1="556" x2="948" y2="556" stroke="#18181b" stroke-width="1.6" marker-end="url(#aInk)"/>
+  <text x="907" y="547" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">CSV</text>
 
   <!-- ====================================================================== -->
-  <!-- SECTION C: OFFLINE ANALYTICS & VERIFIED METRICS                         -->
+  <!-- SECTION C: OFFLINE ANALYTICS (SC 1.4.1 color + text + hatch)            -->
   <!-- ====================================================================== -->
-  <text x="950" y="144" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.8">C · POST-FLIGHT ANALYTICS</text>
-  <text x="950" y="160" fill="#71717a" font-size="11">Local Flask 3 + Folium + Chart.js 4</text>
+  <text x="950" y="144" fill="#18181b" font-size="12.5" font-weight="700">C. Post-flight analytics</text>
+  <text x="950" y="162" fill="#4a4f4a" font-size="11">Local Flask 3 + Folium + Chart.js 4</text>
 
-  <!-- Prescription Field Grid Schematic (flat geometric cells) -->
-  <text x="950" y="190" fill="#18181b" font-size="11.5" font-weight="700">Prescription Grid Output (Conceptual)</text>
-  <g transform="translate(950, 200)">
-    <rect width="266" height="126" fill="#f7f7f4" stroke="#d4d4ce" stroke-width="1"/>
-    <!-- 5x3 grid cells colored strictly with disciplined botanical/earth scale -->
-    <rect x="8" y="8" width="48" height="34" fill="#e5e7eb" stroke="#ffffff"/>
-    <rect x="58" y="8" width="48" height="34" fill="#bef264" stroke="#ffffff"/>
-    <rect x="108" y="8" width="48" height="34" fill="#4ade80" stroke="#ffffff"/>
-    <rect x="158" y="8" width="48" height="34" fill="#166534" stroke="#ffffff"/>
-    <rect x="208" y="8" width="48" height="34" fill="#14532d" stroke="#ffffff"/>
+  <text x="950" y="191" fill="#18181b" font-size="11.5" font-weight="700">Prescription grid (illustrative PWM)</text>
+  <g transform="translate(950, 201)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" text-anchor="middle">
+    <rect width="266" height="126" fill="#ffffff" stroke="#868d85" stroke-width="1"/>
+    <!-- Row 1 -->
+    <rect x="8" y="8" width="48" height="34" fill="url(#gapHatch)" stroke="#868d85" stroke-width="0.6"/>
+    <text x="32" y="29" fill="#4a4f4a">0</text>
+    <rect x="58" y="8" width="48" height="34" fill="#dcfce7" stroke="#868d85" stroke-width="0.6"/>
+    <text x="82" y="29" fill="#14532d">65</text>
+    <rect x="108" y="8" width="48" height="34" fill="#166534"/>
+    <text x="132" y="29" fill="#ffffff">85</text>
+    <rect x="158" y="8" width="48" height="34" fill="#14532d"/>
+    <text x="182" y="29" fill="#ffffff">110</text>
+    <rect x="208" y="8" width="48" height="34" fill="#14532d"/>
+    <text x="232" y="29" fill="#ffffff">110</text>
+    <!-- Row 2 -->
+    <rect x="8" y="45" width="48" height="34" fill="url(#gapHatch)" stroke="#868d85" stroke-width="0.6"/>
+    <text x="32" y="66" fill="#4a4f4a">0</text>
+    <rect x="58" y="45" width="48" height="34" fill="#166534"/>
+    <text x="82" y="66" fill="#ffffff">85</text>
+    <rect x="108" y="45" width="48" height="34" fill="#14532d"/>
+    <text x="132" y="66" fill="#ffffff">110</text>
+    <rect x="158" y="45" width="48" height="34" fill="#14532d"/>
+    <text x="182" y="66" fill="#ffffff">110</text>
+    <rect x="208" y="45" width="48" height="34" fill="#166534"/>
+    <text x="232" y="66" fill="#ffffff">85</text>
+    <!-- Row 3 -->
+    <rect x="8" y="82" width="48" height="34" fill="#dcfce7" stroke="#868d85" stroke-width="0.6"/>
+    <text x="32" y="103" fill="#14532d">65</text>
+    <rect x="58" y="82" width="48" height="34" fill="#dcfce7" stroke="#868d85" stroke-width="0.6"/>
+    <text x="82" y="103" fill="#14532d">65</text>
+    <rect x="108" y="82" width="48" height="34" fill="#166534"/>
+    <text x="132" y="103" fill="#ffffff">85</text>
+    <rect x="158" y="82" width="48" height="34" fill="#166534"/>
+    <text x="182" y="103" fill="#ffffff">85</text>
+    <rect x="208" y="82" width="48" height="34" fill="url(#gapHatch)" stroke="#868d85" stroke-width="0.6"/>
+    <text x="232" y="103" fill="#4a4f4a">0</text>
 
-    <rect x="8" y="45" width="48" height="34" fill="#e5e7eb" stroke="#ffffff"/>
-    <rect x="58" y="45" width="48" height="34" fill="#4ade80" stroke="#ffffff"/>
-    <rect x="108" y="45" width="48" height="34" fill="#166534" stroke="#ffffff"/>
-    <rect x="158" y="45" width="48" height="34" fill="#14532d" stroke="#ffffff"/>
-    <rect x="208" y="45" width="48" height="34" fill="#166534" stroke="#ffffff"/>
-
-    <rect x="8" y="82" width="48" height="34" fill="#bef264" stroke="#ffffff"/>
-    <rect x="58" y="82" width="48" height="34" fill="#bef264" stroke="#ffffff"/>
-    <rect x="108" y="82" width="48" height="34" fill="#4ade80" stroke="#ffffff"/>
-    <rect x="158" y="82" width="48" height="34" fill="#4ade80" stroke="#ffffff"/>
-    <rect x="208" y="82" width="48" height="34" fill="#e5e7eb" stroke="#ffffff"/>
-
-    <!-- Survey flight path dashed line -->
-    <polyline points="22,25 232,25 232,62 22,62 22,99 232,99" fill="none" stroke="#18181b" stroke-width="1.3" stroke-dasharray="4,3"/>
-    <circle cx="22" cy="25" r="3" fill="#18181b"/>
-    <circle cx="232" cy="99" r="3.5" fill="#b45309"/>
+    <!-- Subtle perimeter track indicator -->
+    <polyline points="14,14 252,14 252,112 14,112" fill="none" stroke="#18181b" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
   </g>
-  <text x="950" y="342" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">lat/lon × 1e7 · Haversine nearest-point</text>
+  <text x="950" y="343" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">lat/lon × 1e7 · hatched = PWM 0</text>
 
   <!-- Proportional PWM Step Waveform -->
-  <text x="950" y="376" fill="#18181b" font-size="11.5" font-weight="700">Duty-Cycle Step Profile (0–255 scale)</text>
+  <text x="950" y="376" fill="#18181b" font-size="11.5" font-weight="700">Duty-cycle step profile (0–255 scale)</text>
   <g transform="translate(950, 386)">
-    <rect width="266" height="122" fill="#ffffff" stroke="#d4d4ce" stroke-width="1"/>
-    <!-- Axes -->
-    <line x1="34" y1="14" x2="34" y2="100" stroke="#18181b" stroke-width="1"/>
-    <line x1="34" y1="100" x2="254" y2="100" stroke="#18181b" stroke-width="1"/>
-    <!-- Gridlines proportional to 0..255 (height=86px; 110->62.9, 85->71.3, 65->78.1) -->
-    <line x1="34" y1="14" x2="254" y2="14" stroke="#e4e4df" stroke-dasharray="2,2"/>
-    <text x="29" y="18" text-anchor="end" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">255</text>
-    <line x1="34" y1="57" x2="254" y2="57" stroke="#e4e4df" stroke-dasharray="2,2"/>
-    <text x="29" y="61" text-anchor="end" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">128</text>
-    <text x="29" y="103" text-anchor="end" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">0</text>
+    <rect width="266" height="122" fill="#ffffff" stroke="#868d85" stroke-width="1"/>
+    <line x1="36" y1="14" x2="36" y2="100" stroke="#18181b" stroke-width="1.1"/>
+    <line x1="36" y1="100" x2="254" y2="100" stroke="#18181b" stroke-width="1.1"/>
+    <line x1="36" y1="14" x2="254" y2="14" stroke="#d8dcd6" stroke-dasharray="2,2"/>
+    <text x="31" y="18" text-anchor="end" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">255</text>
+    <line x1="36" y1="57" x2="254" y2="57" stroke="#d8dcd6" stroke-dasharray="2,2"/>
+    <text x="31" y="61" text-anchor="end" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">128</text>
+    <text x="31" y="103" text-anchor="end" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">0</text>
     <!-- Proportional step waveform -->
-    <polyline points="34,63 90,63 90,71 144,71 144,78 198,78 198,100 250,100" fill="none" stroke="#166534" stroke-width="2.4"/>
-    <text x="62" y="57" text-anchor="middle" fill="#14532d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700">110</text>
-    <text x="117" y="66" text-anchor="middle" fill="#166534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700">85</text>
-    <text x="171" y="73" text-anchor="middle" fill="#4d7c0f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700">65</text>
-    <text x="224" y="94" text-anchor="middle" fill="#991b1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700">0</text>
-    <text x="144" y="114" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2">DENSE · MEDIUM · SPARSE · GAP</text>
+    <polyline points="36,63 91,63 91,71 145,71 145,78 199,78 199,100 250,100" fill="none" stroke="#166534" stroke-width="2.5"/>
+    <text x="63" y="56" text-anchor="middle" fill="#14532d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">110</text>
+    <text x="118" y="65" text-anchor="middle" fill="#166534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">85</text>
+    <text x="172" y="72" text-anchor="middle" fill="#3f6212" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">65</text>
+    <text x="224" y="93" text-anchor="middle" fill="#991b1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">0</text>
+    <text x="145" y="114" text-anchor="middle" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">Dense · Medium · Sparse · Gap</text>
   </g>
 
-  <!-- Verified KPI strip (strictly factual) -->
+  <!-- Verified KPI table (no fake stats) -->
   <g transform="translate(950, 526)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
     <line x1="0" y1="0" x2="266" y2="0" stroke="#18181b" stroke-width="1.2"/>
-    <text x="0" y="20" fill="#71717a" font-size="9">LOGGED SCAN DATA</text>
+    <text x="0" y="20" fill="#4a4f4a" font-size="9.5">Logged scan data</text>
     <text x="266" y="20" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">3,687 rows</text>
-    <line x1="0" y1="29" x2="266" y2="29" stroke="#e4e4df"/>
+    <line x1="0" y1="29" x2="266" y2="29" stroke="#d8dcd6"/>
 
-    <text x="0" y="48" fill="#71717a" font-size="9">FIRMWARE MODES</text>
+    <text x="0" y="48" fill="#4a4f4a" font-size="9.5">Firmware modes</text>
     <text x="266" y="48" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">4 modes</text>
-    <line x1="0" y1="57" x2="266" y2="57" stroke="#e4e4df"/>
+    <line x1="0" y1="57" x2="266" y2="57" stroke="#d8dcd6"/>
 
-    <text x="0" y="76" fill="#71717a" font-size="9">PYTEST SUITE</text>
+    <text x="0" y="76" fill="#4a4f4a" font-size="9.5">pytest suite</text>
     <text x="266" y="76" text-anchor="end" fill="#166534" font-size="11" font-weight="700">24 passed</text>
-    <line x1="0" y1="85" x2="266" y2="85" stroke="#e4e4df"/>
+    <line x1="0" y1="85" x2="266" y2="85" stroke="#d8dcd6"/>
 
-    <text x="0" y="104" fill="#71717a" font-size="9">FIFO / RATE</text>
+    <text x="0" y="104" fill="#4a4f4a" font-size="9.5">FIFO / rate</text>
     <text x="266" y="104" text-anchor="end" fill="#18181b" font-size="11" font-weight="700">10 pts @ 25 Hz</text>
   </g>
 
-  <!-- Bottom footer rule -->
-  <line x1="64" y1="656" x2="1216" y2="656" stroke="#d4d4ce" stroke-width="1"/>
-  <text x="64" y="676" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">GITHUB.COM/BOASVANJOSEP/VARIO</text>
-  <text x="640" y="676" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">FRISTIAN BOAS  ·  DECOUPLED PRECISION AGRICULTURE SYSTEM</text>
-  <text x="1216" y="676" text-anchor="end" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">REV 2.0 · VERIFIED SCHEMATIC</text>
+  <!-- Footer -->
+  <line x1="64" y1="654" x2="1216" y2="654" stroke="#868d85" stroke-width="1"/>
+  <text x="64" y="675" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">github.com/boasvanjosep/VARIO</text>
+  <text x="640" y="675" text-anchor="middle" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">Fristian Boas · Decoupled precision agriculture system</text>
+  <text x="1216" y="675" text-anchor="end" fill="#4a4f4a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">Rev 3.0 · WCAG AA checked</text>
 </svg>
