@@ -26,11 +26,11 @@ For safety and modularity, the system strictly separates **flight control** from
 
 ## Architecture
 
-![VARIO End-to-End System Architecture](docs/images/vario-system-architecture.png)
+![VARIO System Architecture](docs/images/vario-architecture-v2.png)
 
 ## Tech Stack
 
-![VARIO Tech Stack & Layered Architecture](docs/images/vario-tech-stack.png)
+![VARIO Hardware & Software Stack](docs/images/vario-tech-stack-v2.png)
 
 | Layer | Technologies |
 | :--- | :--- |
@@ -105,6 +105,10 @@ Drag-and-drop CSV log viewer backed by an in-memory processing engine ([`python/
 - [`python/generate_heatmap.py`](python/generate_heatmap.py) — Standalone CLI generator producing bench/flight profile PNG, interactive HTML dashboard, Folium satellite heatmap, 2D contour PNG, and prescription grid CSV.
 - [`docs/vario_algorithm_animation.html`](docs/vario_algorithm_animation.html) — Self-contained interactive algorithm visualization (Windows launcher: [`jalankan_animasi.bat`](jalankan_animasi.bat)).
 
+### Included Datasets & Field Telemetry (`data/`)
+
+![Real Logged Field Data & Prescription Distribution](docs/images/vario-field-data.png)
+
 | Dataset (`data/`) | Rows | Notes |
 | :--- | :---: | :--- |
 | [`data/scan_001.csv`](data/scan_001.csv) | `3,687` | Recorded ESP32 scan session (`~2,297 s` span; `3,588` rows with GPS coordinates around `-7.9566, 112.6111`) |
@@ -130,10 +134,9 @@ VARIO/
 │   ├── testing-log.md                     # Test & verification history
 │   ├── vario_algorithm_animation.html     # Interactive HTML5 algorithm animation
 │   └── images/
-│       ├── vario-system-architecture.png  # 2× retina rendered architecture diagram
-│       ├── vario-tech-stack.png           # 2× retina rendered tech stack diagram
-│       ├── vario_system_architecture.svg  # Editable SVG source
-│       └── vario_tech_stack.svg           # Editable SVG source
+│       ├── vario-architecture-v2.png      # Studio drone render + decoupled pipeline (2× retina)
+│       ├── vario-tech-stack-v2.png        # Hardware flatlay + software stack matrix (2× retina)
+│       └── vario-field-data.png           # Real scan_001.csv & prescription map plots
 ├── esp32/VARIO_ESP32/
 │   ├── VARIO_ESP32.ino                    # Main 4-mode firmware entry point
 │   ├── vario_config.h                     # Single source of truth (calibration, pins, benchmark)
