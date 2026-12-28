@@ -12,7 +12,7 @@
 [![Flask](https://img.shields.io/badge/Backend-Flask_3-111827?style=flat-square&logo=flask&logoColor=white)](python/app.py)
 [![pytest](https://img.shields.io/badge/Tests-24_passed-22C55E?style=flat-square&logo=pytest&logoColor=white)](python/tests)
 
-[System Architecture](#architecture) · [Tech Stack](#tech-stack) · [Design Tokens](DESIGN.md) · [ESP32 Firmware](#esp32-firmware) · [Web & Data Pipeline](#web--data-pipeline) · [Quick Start](#quick-start) · [Validation Status](#validation-status)
+[System Architecture](#architecture) · [Tech Stack](#tech-stack) · [ESP32 Firmware](#esp32-firmware) · [Web & Data Pipeline](#web--data-pipeline) · [Quick Start](#quick-start) · [Validation Status](#validation-status)
 
 </div>
 
@@ -120,7 +120,6 @@ Drag-and-drop CSV log viewer backed by an in-memory processing engine ([`python/
 ```text
 VARIO/
 ├── .gitignore
-├── DESIGN.md                              # Design tokens, WCAG AA contrast audit & rules
 ├── README.md                              # Project overview & technical reference
 ├── STRUKTUR_DIREKTORI.md                  # Detailed module-by-module guide (Bahasa Indonesia)
 ├── jalankan_animasi.bat                   # Local HTTP launcher for algorithm animation
